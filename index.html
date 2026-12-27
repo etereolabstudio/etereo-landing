@@ -4,1422 +4,1255 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Etéreo | Cápsulas del Tiempo</title>
-    <meta name="description" content="Cápsulas del tiempo diseñadas y manufacturadas en Guadalajara: Pet ID Inteligente, Mixtape NFC, arte sonoro, mapas estelares y complementos.">
+    <meta name="description" content="Objetos físicos con memoria digital diseñados en Guadalajara: Mixtape NFC, Llaveros NFC, Cuadros Soundwave, Mapas Estelares y Pet ID.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://www.etereomx.com/">
-    <meta property="og:type" content="website">
-
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.etereomx.com/">
-    <meta property="og:title" content="Etéreo">
-    <meta property="og:description" content="Cápsulas del tiempo diseñadas y manufacturadas en Guadalajara: arte sonoro, mapas estelares, Mixtape, Pet ID y complementos para conservar una historia.">
-    <meta property="og:image" content="https://www.etereomx.com/onda-sonora.png">
+    <meta property="og:title" content="Etéreo | Cápsulas del Tiempo">
+    <meta property="og:description" content="Recuerdos que puedes tocar y volver a escuchar: Mixtape NFC, cuadros sonoros, mapas estelares y llaveros NFC hechos en Guadalajara.">
+    <meta property="og:image" content="https://www.etereomx.com/cassette-etereo.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Etéreo | Cápsulas del Tiempo">
-    <meta name="twitter:description" content="Cápsulas del tiempo diseñadas y manufacturadas en Guadalajara: sonido, cielo, vínculos y compañía convertidos en objetos.">
-    <meta name="twitter:image" content="https://www.etereomx.com/onda-sonora.png">
+    <meta name="twitter:description" content="Objetos físicos con tecnología NFC invisible para conservar voces, canciones y momentos exactos.">
+    <meta name="twitter:image" content="https://www.etereomx.com/cassette-etereo.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- SISTEMA TIPOGRÁFICO: Clash Display (wordmark) / Outfit (lectura) / Space Mono (sello de cámara) -->
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
 
     <style>
         /* =========================================
-           1. DIRECCIÓN DE ARTE — REVELADO ANALÓGICO 90s
+           ETÉREO — SISTEMA LIMPIO, CÁLIDO Y EDITORIAL
            ========================================= */
         :root {
-            /* OCASO (Dark) */
-            --bg-color: #121016;
-            --bg-raise: #18161D;
-            --text-color: #9B9488;
-            --title-color: #EDE6D6;
-            --nav-bg: rgba(18, 16, 22, 0.82);
-            --card-border: rgba(237, 230, 214, 0.10);
+            /* OCASO (Dark — suave, profundo y sereno) */
+            --bg: #110F15;
+            --bg-alt: #16141C;
+            --surface: #1B1822;
+            --surface-hover: #211D2A;
+            --text: #A7A095;
+            --title: #F2ECE0;
+            --border: rgba(242, 236, 224, 0.09);
+            --border-strong: rgba(242, 236, 224, 0.18);
+            --nav-bg: rgba(17, 15, 21, 0.88);
 
-            --accent: #DD8E5C;       /* durazno */
-            --accent-soft: #8B84A3;  /* lavanda */
+            --accent: #E29460;
+            --accent-hover: #EEAA7B;
+            --accent-soft: rgba(226, 148, 96, 0.11);
+            --accent-text: #141117;
 
-            --light-leak-1: rgba(221, 142, 92, 0.10);
-            --light-leak-2: rgba(139, 132, 163, 0.08);
-
-            --btn-bg: #EDE6D6;
-            --btn-text: #121016;
-            --film-grain: 0.13;
-            --gallery-frame: #EDE6D6;
-            --gallery-frame-text: rgba(18,16,22,0.5);
+            --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.34);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --max-w: 1140px;
         }
 
         [data-theme="light"] {
-            /* ALBA (Light) */
-            --bg-color: #EAE3D3;
-            --bg-raise: #F2ECDF;
-            --text-color: #6B6459;
-            --title-color: #1B1912;
-            --nav-bg: rgba(234, 227, 211, 0.82);
-            --card-border: rgba(27, 25, 18, 0.12);
+            /* ALBA (Light — marfil editorial ultra limpio) */
+            --bg: #F6F2EA;
+            --bg-alt: #EFE9DD;
+            --surface: #FCF9F4;
+            --surface-hover: #FFFFFF;
+            --text: #5E584F;
+            --title: #1B1814;
+            --border: rgba(27, 24, 20, 0.09);
+            --border-strong: rgba(27, 24, 20, 0.18);
+            --nav-bg: rgba(246, 242, 234, 0.9);
 
-            --accent: #C97440;
-            --accent-soft: #6E6688;
+            --accent: #C8733E;
+            --accent-hover: #B66330;
+            --accent-soft: rgba(200, 115, 62, 0.1);
+            --accent-text: #FFFFFF;
 
-            --light-leak-1: rgba(201, 116, 64, 0.10);
-            --light-leak-2: rgba(110, 102, 136, 0.08);
-
-            --btn-bg: #1B1912;
-            --btn-text: #EAE3D3;
-            --film-grain: 0.16;
-            --gallery-frame: #FAF8F2;
-            --gallery-frame-text: rgba(27,25,18,0.55);
+            --shadow-soft: 0 18px 42px rgba(27, 24, 20, 0.08);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: var(--bg);
+            color: var(--text);
             font-family: 'Outfit', sans-serif;
             font-weight: 300;
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
-            transition: background-color 1s ease, color 1s ease;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.45s ease, color 0.45s ease;
         }
 
-        body::before {
-            content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: -2;
-            background:
-                radial-gradient(ellipse 52% 40% at 78% 16%, var(--light-leak-1) 0%, transparent 66%),
-                radial-gradient(ellipse 46% 36% at 14% 24%, rgba(221, 142, 92, 0.07) 0%, transparent 64%),
-                radial-gradient(ellipse 58% 44% at -8% 112%, var(--light-leak-2) 0%, transparent 62%);
-            animation: auroraBreath 14s ease-in-out infinite alternate;
-            transition: background 1s ease;
-        }
-        @keyframes auroraBreath {
-            0% { opacity: 0.85; transform: scale(1); }
-            100% { opacity: 1; transform: scale(1.04); }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        button { font: inherit; }
+
+        .container {
+            width: min(var(--max-w), calc(100% - 48px));
+            margin: 0 auto;
         }
 
-        body::after {
-            content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9998; opacity: var(--film-grain); mix-blend-mode: overlay;
-            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
-            box-shadow: inset 0 0 12vw rgba(0,0,0,0.55);
-            transition: opacity 1s ease;
-        }
-
-        #particles-js { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; opacity: 0.25; pointer-events: auto; }
-        ::-webkit-scrollbar { width: 3px; }
-        ::-webkit-scrollbar-track { background: var(--bg-color); }
-        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
-
-        h1, h2, h3, .nav-brand { font-family: 'Clash Display', sans-serif; font-weight: 600; color: var(--title-color); letter-spacing: 1px; text-transform: uppercase; transition: color 1s ease; }
-        .romantic-text { font-family: 'Playfair Display', serif; font-style: italic; color: var(--title-color); }
-
-        .mono, .timestamp, .eyebrow { font-family: 'Space Mono', monospace; letter-spacing: 1px; }
-        .eyebrow { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); }
-
-        /* =========================================
-           2. NAVEGACIÓN & PRELOADER SEGURO
-           ========================================= */
-        #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: var(--bg-color); z-index: 100000; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; transition: opacity 0.8s, visibility 0.8s; animation: preloader-failsafe 0s linear 2.5s forwards; }
-        @keyframes preloader-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-        .preloader-text { font-family: 'Clash Display', sans-serif; font-size: clamp(1.2rem, 4vw, 2rem); color: var(--title-color); letter-spacing: 8px; animation: pulse-glow 3s infinite; text-transform: uppercase; }
-        .preloader-code { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 3px; }
-        @keyframes pulse-glow { 0%, 100% { opacity: 0.3; filter: blur(2px); } 50% { opacity: 1; filter: blur(0); } }
-        .preloader-hidden { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-
-        #scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 2px; background: var(--accent); z-index: 100001; }
-
-        .promo-bar { position: fixed; top: 0; left: 0; width: 100%; height: 32px; display: flex; align-items: center; background: linear-gradient(90deg, #1A1520 0%, #2B1E24 50%, #1A1520 100%); border-bottom: 1px solid rgba(221, 142, 92, 0.55); z-index: 10000; text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 1.2px; text-transform: uppercase; color: #EDE6D6; overflow: hidden; white-space: nowrap; transition: filter 0.25s ease, border-color 0.25s ease; }
-        [data-theme="light"] .promo-bar { background: #221C18; color: #FAF8F2; }
-        .promo-bar:hover { filter: brightness(1.08); border-bottom-color: var(--accent); }
-        .promo-bar:hover .promo-track { animation-play-state: paused; }
-        .promo-track { display: flex; align-items: center; width: max-content; will-change: transform; animation: promo-marquee 26s linear infinite; }
-        .promo-seq { display: inline-flex; align-items: center; gap: 14px; padding-right: 48px; }
-        @keyframes promo-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .promo-pill { background: var(--accent); color: #121016; padding: 2px 7px; font-weight: 700; border-radius: 2px; font-size: 0.54rem; letter-spacing: 1.4px; flex-shrink: 0; }
-        .promo-bar strong { color: var(--accent); font-weight: 700; }
-        .navbar { position: fixed; top: 32px; width: 100%; padding: 18px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: var(--nav-bg); backdrop-filter: blur(15px); border-bottom: 1px solid var(--card-border); z-index: 9999; transition: transform 0.5s ease; }
-        .navbar.nav-hidden { transform: translateY(-100%); }
-        .nav-brand { font-size: clamp(1rem, 2vw, 1.3rem); letter-spacing: 4px; justify-self: start; text-decoration: none; }
-        .nav-links { display: flex; align-items: center; justify-content: center; gap: 24px; }
-        .nav-links a { color: var(--text-color); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s ease; }
-        .nav-links a:hover { color: var(--accent); }
-        .nav-actions { justify-self: end; display: flex; align-items: center; gap: 10px; }
-        .nav-menu-btn { display: none; background: transparent; color: var(--title-color); border: 1px solid var(--card-border); width: 34px; height: 34px; align-items: center; justify-content: center; cursor: pointer; border-radius: 2px; }
-        .mobile-nav-panel { display: none; }
-
-        .theme-btn { background: transparent; color: var(--title-color); border: 1px solid var(--card-border); padding: 6px 14px; font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.4s; border-radius: 2px; }
-        .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-        /* =========================================
-           3. HERO — FOTOGRAMA DE APERTURA + CONVERSIÓN
-           ========================================= */
-        .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 112px 20px 56px; z-index: 10; position: relative; }
-
-        .hero-frame-mark { position: absolute; font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; color: var(--text-color); opacity: 0.55; }
-        .hero-frame-mark.tl { top: 112px; left: 30px; }
-        .hero-frame-mark.br { bottom: 28px; right: 30px; text-align: right; }
-
-        .hero h1 {
-            font-size: clamp(2.8rem, 11vw, 7.6rem);
-            letter-spacing: 0.06em;
-            margin-bottom: 6px;
-            transform: scaleX(1.03);
-            line-height: 0.96;
-            background: linear-gradient(180deg, #FFFBF2 0%, #EDE6D6 58%, #C9B99F 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 12px 40px rgba(221, 142, 92, 0.16));
-        }
-        [data-theme="light"] .hero h1 {
-            background: linear-gradient(180deg, #1B1912 0%, #3A3227 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: none;
-        }
-
-        .subtitle-hero {
+        .mono { font-family: 'Space Mono', monospace; }
+        .eyebrow {
+            display: inline-block;
             font-family: 'Space Mono', monospace;
-            letter-spacing: 0.45em;
+            font-size: 0.7rem;
+            letter-spacing: 2.2px;
             text-transform: uppercase;
-            font-size: clamp(0.6rem, 1.4vw, 0.85rem);
             color: var(--accent);
-            margin-right: -0.45em;
         }
-        .hero-copy { max-width: 640px; margin-top: 16px; font-size: clamp(0.98rem, 2.1vw, 1.12rem); color: var(--text-color); opacity: 0.94; }
-        .hero-copy em { font-family: 'Playfair Display', serif; font-style: italic; color: var(--title-color); font-size: 1.08em; }
+        .section-h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+            line-height: 1.15;
+            color: var(--title);
+            letter-spacing: -0.02em;
+        }
+        .section-h2 em { font-style: italic; color: var(--accent); }
+        .section-sub {
+            margin-top: 12px;
+            font-size: 1rem;
+            color: var(--text);
+            max-width: 560px;
+        }
 
-        .hero-cards {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            max-width: 920px;
-            width: 100%;
-            margin-top: 28px;
-            text-align: left;
-        }
-        .hero-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--card-border);
-            background: linear-gradient(160deg, rgba(30, 26, 38, 0.86), rgba(18, 16, 23, 0.94));
-            backdrop-filter: blur(14px);
-            border-radius: 6px;
-            overflow: hidden;
-            text-decoration: none;
-            box-shadow: 0 22px 46px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            transition: border-color 0.32s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
-        }
-        [data-theme="light"] .hero-card {
-            background: linear-gradient(160deg, #FAF6EE, #EFE8DA);
-            box-shadow: 0 16px 34px rgba(27, 25, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
-        .hero-card::after, .valentine-card::after, .complement-card::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-            background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(221, 142, 92, 0.16), transparent 62%);
-            opacity: 0; transition: opacity 0.35s ease;
-        }
-        .hero-card:hover::after, .valentine-card:hover::after, .complement-card:hover::after { opacity: 1; }
-        .hero-card.featured {
-            border-color: rgba(221, 142, 92, 0.72);
-            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45), 0 0 36px rgba(221, 142, 92, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-        .hero-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5), 0 0 28px rgba(221, 142, 92, 0.18); }
-        .hero-card-media {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            background: radial-gradient(circle at 50% 45%, #221D29 0%, #0B090F 100%);
-            overflow: hidden;
-            border-bottom: 1px solid var(--card-border);
-        }
-        .hero-card-media::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(180deg, transparent 58%, rgba(12, 10, 16, 0.48) 100%);
-        }
-        .hero-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
-        .hero-card:hover .hero-card-media img { transform: scale(1.06); }
-        .hero-card-tag {
-            position: absolute;
-            top: 9px;
-            left: 9px;
-            z-index: 2;
-            padding: 3px 8px;
-            background: rgba(14, 12, 19, 0.88);
-            backdrop-filter: blur(8px);
-            color: #EDE6D6;
-            border: 1px solid rgba(237, 230, 214, 0.18);
+        /* =========================================
+           1. BARRA SUPERIOR SERENA + NAVBAR LIMPIA
+           ========================================= */
+        .top-bar {
+            background: var(--bg-alt);
+            border-bottom: 1px solid var(--border);
+            padding: 9px 16px;
+            text-align: center;
             font-family: 'Space Mono', monospace;
-            font-size: 0.52rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border-radius: 3px;
+            font-size: 0.68rem;
+            letter-spacing: 0.8px;
+            color: var(--text);
         }
-        .hero-card.featured .hero-card-tag { background: linear-gradient(135deg, #EEA676, #DD8E5C); color: #121016; border-color: transparent; font-weight: 700; box-shadow: 0 4px 14px rgba(221, 142, 92, 0.4); }
-        .hero-card-body { padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 5px; flex: 1; position: relative; z-index: 1; }
-        .hero-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-        .hero-card-title { font-family: 'Clash Display', sans-serif; font-size: 0.98rem; letter-spacing: 0.8px; color: var(--title-color); text-transform: uppercase; }
-        .hero-card-price { font-family: 'Space Mono', monospace; font-size: 0.74rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
-        .hero-card-desc { font-size: 0.79rem; color: var(--text-color); opacity: 0.85; line-height: 1.45; }
+        .top-bar strong { color: var(--accent); font-weight: 700; }
 
-        .hero-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; justify-content: center; }
-        .hero-actions a { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border: 1px solid rgba(237, 230, 214, 0.35); color: var(--title-color); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.67rem; text-transform: uppercase; letter-spacing: 1.4px; border-radius: 4px; transition: 0.3s ease; }
-        .hero-actions a.primary { background: linear-gradient(135deg, #ECA272 0%, #DD8E5C 100%); border-color: transparent; color: #121016; font-weight: 700; box-shadow: 0 12px 32px rgba(221, 142, 92, 0.28); }
-        .hero-actions a.primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.36) 50%, transparent 70%); transform: translateX(-120%); animation: sheenSweep 4.8s ease-in-out infinite; }
-        @keyframes sheenSweep { 0%, 62% { transform: translateX(-120%); } 100% { transform: translateX(130%); } }
-        .hero-actions a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-        .hero-actions a.primary:hover { filter: brightness(1.06); color: #121016; box-shadow: 0 16px 38px rgba(221, 142, 92, 0.4); }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            height: 68px;
+        }
+        .nav-brand {
+            font-family: 'Clash Display', sans-serif;
+            font-weight: 600;
+            font-size: 1.15rem;
+            letter-spacing: 4px;
+            color: var(--title);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: var(--text);
+            transition: color 0.2s ease;
+        }
+        .nav-links a:hover { color: var(--title); }
 
-        .hero-trust-strip {
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text);
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .theme-btn:hover { border-color: var(--accent); color: var(--title); }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--accent-text);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+        .nav-menu-btn {
+            display: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--title);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .mobile-nav-panel {
+            display: none;
+            position: fixed;
+            top: 106px;
+            left: 16px;
+            right: 16px;
+            z-index: 950;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 10px 14px;
+            box-shadow: var(--shadow-soft);
+            flex-direction: column;
+        }
+        .mobile-nav-panel.active { display: flex; }
+        .mobile-nav-panel a {
+            padding: 13px 6px;
+            text-decoration: none;
+            font-size: 0.94rem;
+            color: var(--title);
+            border-bottom: 1px solid var(--border);
+        }
+        .mobile-nav-panel a:last-child { border-bottom: none; }
+
+        /* =========================================
+           2. HERO 50/50 — AIRE, FOCO Y DESEO INMEDIATO
+           ========================================= */
+        .hero {
+            padding: 64px 0 78px;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse 52% 60% at 74% 44%, var(--accent-soft), transparent 70%);
+        }
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+            gap: 56px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            margin-top: 14px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: clamp(2.4rem, 4.7vw, 3.85rem);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            color: var(--title);
+        }
+        .hero-text h1 em { font-style: italic; color: var(--accent); }
+        .hero-lead {
+            margin-top: 20px;
+            font-size: 1.06rem;
+            line-height: 1.65;
+            color: var(--text);
+            max-width: 480px;
+        }
+        .hero-cta-row {
+            margin-top: 30px;
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px 18px;
-            margin-top: 18px;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 0.8px;
-            color: var(--text-color);
-            opacity: 0.82;
-            text-transform: uppercase;
+            align-items: center;
+            gap: 14px;
         }
-        .hero-trust-strip span strong { color: var(--accent); font-weight: 700; }
-
-        /* SECCIÓN ESPECIAL SAN VALENTÍN / PAQUETES DE CONVERSIÓN */
-        .valentine-section {
-            max-width: 1120px;
-            margin: 10px auto 64px;
-            padding: 52px 20px 10px;
-            scroll-margin-top: 96px;
-        }
-        .valentine-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
-        .valentine-head h2 { margin-top: 8px; }
-        .valentine-head p { margin-top: 12px; font-size: 0.95rem; opacity: 0.84; }
-        .valentine-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-        .valentine-card {
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--card-border);
-            background: linear-gradient(165deg, rgba(28, 25, 36, 0.86), rgba(16, 14, 21, 0.95));
-            backdrop-filter: blur(12px);
-            border-radius: 6px;
-            padding: 24px 22px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-            transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-        }
-        [data-theme="light"] .valentine-card {
-            background: linear-gradient(165deg, #FAF6EE, #F0E9DC);
-            box-shadow: 0 14px 32px rgba(27, 25, 18, 0.07);
-        }
-        .valentine-card.recommended {
-            border-color: rgba(221, 142, 92, 0.78);
-            background: linear-gradient(175deg, rgba(221, 142, 92, 0.14) 0%, rgba(22, 19, 29, 0.96) 54%);
-            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(221, 142, 92, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-        [data-theme="light"] .valentine-card.recommended {
-            background: linear-gradient(175deg, rgba(201, 116, 64, 0.12) 0%, #FAF6EE 54%);
-        }
-        .valentine-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .valentine-badge {
-            display: inline-flex;
-            align-self: flex-start;
-            padding: 3px 8px;
-            border-radius: 2px;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.56rem;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            border: 1px solid var(--card-border);
-            color: var(--accent);
-            margin-bottom: 12px;
-        }
-        .valentine-card.recommended .valentine-badge { background: var(--accent); color: #121016; border-color: var(--accent); font-weight: 700; }
-        .valentine-card h3 { font-size: 1.28rem; margin-bottom: 8px; line-height: 1.15; }
-        .valentine-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; font-family: 'Space Mono', monospace; }
-        .valentine-price { font-size: 1.35rem; font-weight: 700; color: var(--title-color); }
-        .valentine-strike { font-size: 0.78rem; text-decoration: line-through; opacity: 0.52; }
-        .valentine-save { font-size: 0.62rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.8px; }
-        .valentine-card p { font-size: 0.86rem; opacity: 0.84; line-height: 1.55; margin-bottom: 14px; }
-        .valentine-list { list-style: none; margin: 0 0 18px; padding-top: 12px; border-top: 1px solid var(--card-border); display: flex; flex-direction: column; gap: 7px; flex: 1; }
-        .valentine-list li { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--text-color); line-height: 1.45; }
-        .valentine-list li strong { color: var(--title-color); }
-        .valentine-cta-group { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
-        .valentine-cta {
+        .btn-main {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid var(--title-color);
-            background: var(--btn-bg);
-            color: var(--btn-text);
+            padding: 15px 28px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--accent-text);
             text-decoration: none;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            border-radius: 2px;
-            transition: 0.25s ease;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border: 0;
+            cursor: pointer;
+            transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
         }
-        .valentine-card.recommended .valentine-cta { background: var(--accent); border-color: var(--accent); color: #121016; }
-        .valentine-cta:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
-        .valentine-sublink {
+        .btn-main:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(226, 148, 96, 0.26);
+        }
+        .btn-ghost {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            width: 100%;
-            padding: 9px 12px;
-            border: 1px solid var(--card-border);
-            color: var(--text-color);
+            gap: 7px;
+            padding: 14px 22px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: transparent;
+            color: var(--title);
             text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+        .hero-trust-card {
+            margin-top: 30px;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            max-width: 500px;
+        }
+        .hero-trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.8rem;
+            color: var(--text);
+        }
+        .hero-trust-item i, .hero-trust-item svg { color: var(--accent); flex-shrink: 0; }
+
+        .hero-visual {
+            position: relative;
+        }
+        .hero-photo-frame {
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-soft);
+            aspect-ratio: 4 / 3.6;
+            position: relative;
+        }
+        .hero-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        .hero-photo-frame:hover img { transform: scale(1.03); }
+        .hero-photo-pill {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            background: rgba(17, 15, 21, 0.84);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(242, 236, 224, 0.14);
+            color: #F2ECE0;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: border-color 0.2s ease;
+        }
+        .hero-photo-pill:hover { border-color: var(--accent); }
+        .hero-photo-pill strong { color: var(--accent); font-weight: 600; }
+
+        /* =========================================
+           3. BANDAS ALTERNADAS LIMPIAS
+           ========================================= */
+        .band { padding: 84px 0; scroll-margin-top: 72px; }
+        .band.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .band-head {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 48px;
+        }
+        .band-head .section-sub { margin-left: auto; margin-right: auto; }
+
+        /* =========================================
+           4. CATÁLOGO PRINCIPAL — 4 PIEZAS LIMPIAS
+           ========================================= */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .product-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+        }
+        .product-media {
+            position: relative;
+            aspect-ratio: 16 / 11;
+            overflow: hidden;
+            background: #0E0C12;
+        }
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .product-card:hover .product-media img { transform: scale(1.04); }
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(17, 15, 21, 0.82);
+            backdrop-filter: blur(8px);
+            color: #F2ECE0;
             font-family: 'Space Mono', monospace;
-            font-size: 0.6rem;
+            font-size: 0.62rem;
             letter-spacing: 1px;
             text-transform: uppercase;
-            border-radius: 2px;
-            transition: 0.25s ease;
         }
-        .valentine-sublink:hover { border-color: var(--accent); color: var(--accent); }
+        .product-tag.star {
+            background: var(--accent);
+            color: var(--accent-text);
+            font-weight: 700;
+        }
+        .product-body {
+            padding: 24px 24px 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .product-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+        .product-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 1.45rem;
+            color: var(--title);
+        }
+        .product-price {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .product-desc {
+            margin-top: 8px;
+            font-size: 0.93rem;
+            color: var(--text);
+            line-height: 1.55;
+            flex: 1;
+        }
+        .product-meta-line {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text);
+            opacity: 0.85;
+        }
+        .product-actions {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .product-actions .btn-main,
+        .product-actions .btn-ghost {
+            padding: 10px 18px;
+            font-size: 0.82rem;
+        }
+        [data-product-key].is-unavailable { opacity: 0.45 !important; pointer-events: none; }
+        .availability-note { display: none; margin-top: 8px; font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text); }
+        .availability-note.visible { display: block; }
 
-        .steps-strip {
+        /* Pet ID — franja limpia y sin ruido */
+        .pet-strip {
+            margin-top: 24px;
+            padding: 22px 24px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 88px minmax(0, 1fr) auto;
+            gap: 20px;
+            align-items: center;
+        }
+        .pet-strip img {
+            width: 88px;
+            height: 88px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+        .pet-strip h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 1.25rem;
+            color: var(--title);
+        }
+        .pet-strip p { font-size: 0.88rem; margin-top: 4px; }
+        .pet-strip-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .pet-strip-actions .btn-main,
+        .pet-strip-actions .btn-ghost { padding: 10px 16px; font-size: 0.8rem; }
+
+        /* =========================================
+           5. EXPERIENCIA EN VIVO — ESCUCHA LA MAGIA
+           ========================================= */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            align-items: stretch;
+        }
+        .exp-card {
+            padding: 32px 28px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 22px;
+        }
+        .exp-card h3 {
+            margin-top: 10px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 1.6rem;
+            line-height: 1.2;
+            color: var(--title);
+        }
+        .exp-card p { font-size: 0.94rem; margin-top: 10px; }
+
+        .audio-box {
+            padding: 18px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: border-color 0.25s ease;
+        }
+        .audio-box.is-playing { border-color: var(--accent); }
+        #waveform-real { width: 100%; height: 48px; margin-bottom: 14px; }
+        .play-controls { display: flex; align-items: center; gap: 14px; }
+        .play-btn-custom {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--accent);
+            color: var(--accent-text);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .play-btn-custom:hover { transform: scale(1.05); background: var(--accent-hover); }
+        .play-btn-custom svg { width: 14px; height: 14px; fill: currentColor; }
+        .audio-status { display: block; font-size: 0.88rem; color: var(--title); font-weight: 400; }
+        .audio-sub { display: block; font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text); margin-top: 2px; }
+
+        .mixtape-preview-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+        .mixtape-preview-row img {
+            width: 78px;
+            height: 78px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .mixtape-preview-row strong { display: block; color: var(--title); font-weight: 500; font-size: 0.95rem; }
+        .mixtape-preview-row span { display: block; font-size: 0.82rem; color: var(--text); margin-top: 3px; }
+
+        /* =========================================
+           6. PAQUETES 14 FEB + LLAVEROS — 3 OPCIONES CLARAS
+           ========================================= */
+        .packs-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-top: 28px;
-            padding: 20px;
-            border: 1px solid var(--card-border);
-            background: var(--bg-raise);
-            border-radius: 2px;
+            gap: 20px;
         }
-        .step-box { text-align: left; }
-        .step-box span { display: block; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 5px; }
-        .step-box strong { display: block; font-family: 'Clash Display', sans-serif; font-size: 0.94rem; letter-spacing: 0.8px; color: var(--title-color); text-transform: uppercase; margin-bottom: 4px; }
-        .step-box p { font-size: 0.8rem; opacity: 0.8; line-height: 1.45; }
+        .pack-card {
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .pack-card.featured {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-soft);
+        }
+        .pack-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 1.35rem;
+            color: var(--title);
+        }
+        .pack-price {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--title);
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .pack-price del { font-size: 0.82rem; font-weight: 400; opacity: 0.5; }
+        .pack-price small { font-size: 0.66rem; color: var(--accent); font-weight: 700; }
+        .pack-card p { font-size: 0.9rem; flex: 1; }
+        .pack-card .btn-main,
+        .pack-card .btn-ghost { width: 100%; padding: 12px 16px; font-size: 0.84rem; margin-top: 8px; }
 
-        .duo-banner {
+        .keychains-mini {
+            margin-top: 28px;
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .keychains-mini-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            font-size: 0.88rem;
+        }
+        .keychains-mini-list strong { color: var(--title); font-weight: 500; }
+        .keychains-mini-list span { color: var(--accent); font-family: 'Space Mono', monospace; font-size: 0.78rem; margin-left: 4px; }
+
+        /* =========================================
+           7. ASÍ DE FÁCIL (3 PASOS SERENOS)
+           ========================================= */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+        }
+        .step-card {
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+        .step-num {
+            display: inline-grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .step-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 1.25rem;
+            color: var(--title);
+            margin-bottom: 8px;
+        }
+        .step-card p { font-size: 0.9rem; }
+
+        /* =========================================
+           8. PREGUNTAS FRECUENTES & FOOTER
+           ========================================= */
+        .faq-wrap { max-width: 740px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid var(--border); }
+        .faq-question {
+            width: 100%;
+            padding: 20px 0;
+            border: 0;
+            background: transparent;
+            color: var(--title);
+            text-align: left;
+            font-size: 1.02rem;
+            font-weight: 400;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            padding: 18px 20px;
-            margin-bottom: 24px;
-            border: 1px solid var(--accent);
-            background: linear-gradient(90deg, var(--light-leak-1) 0%, var(--bg-raise) 75%);
-            border-radius: 2px;
+            gap: 16px;
+            cursor: pointer;
         }
-        .duo-banner-copy strong { display: block; font-family: 'Clash Display', sans-serif; font-size: 1.05rem; letter-spacing: 1px; color: var(--title-color); text-transform: uppercase; margin-top: 4px; }
-        .duo-banner-copy p { font-size: 0.82rem; opacity: 0.84; margin-top: 4px; }
-        .duo-banner a {
-            flex-shrink: 0;
-            display: inline-flex;
+        .faq-icon { color: var(--accent); transition: transform 0.25s ease; flex-shrink: 0; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; font-size: 0.92rem; }
+        .faq-item.active .faq-answer { max-height: 360px; padding-bottom: 20px; }
+
+        .closing-band {
+            text-align: center;
+            padding: 80px 0;
+        }
+        .closing-band p { margin: 14px auto 28px; max-width: 480px; }
+        .closing-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 36px 0 42px;
+            font-size: 0.82rem;
+        }
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            padding: 11px 16px;
-            background: var(--accent);
-            color: #121016;
+            gap: 16px;
+        }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+        .footer-links a, .footer-links button {
+            background: none;
+            border: 0;
+            color: var(--text);
             text-decoration: none;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.64rem;
-            font-weight: 700;
-            letter-spacing: 1.1px;
-            text-transform: uppercase;
-            border-radius: 2px;
-            transition: filter 0.2s ease;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: color 0.2s ease;
         }
-        .duo-banner a:hover { filter: brightness(1.08); }
+        .footer-links a:hover, .footer-links button:hover { color: var(--accent); }
 
-        @media (max-width: 900px) {
-            .valentine-grid { grid-template-columns: 1fr; }
-            .steps-strip { grid-template-columns: 1fr; }
-            .duo-banner { flex-direction: column; align-items: stretch; }
-            .duo-banner a { justify-content: center; }
+        /* WHATSAPP FLOTANTE DISCRETO */
+        .wa-float {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 880;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #101412;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease;
         }
+        .wa-float:hover { transform: scale(1.07); }
 
-        .trust-line { margin-top: 10px; font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.5px; color: var(--text-color); opacity: 0.82; }
-        .digital-direct-link { display: inline-flex; align-items: center; gap: 6px; padding: 13px 16px; border: 1px solid var(--card-border); color: var(--text-color); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; transition: 0.3s; }
-        .digital-direct-link:hover { border-color: var(--accent); color: var(--accent); }
-
-        .about-section { max-width: 920px; margin: 0 auto; padding: 80px 20px 80px; text-align: center; border-top: 1px solid var(--card-border); }
-        .about-section p { max-width: 720px; margin: 16px auto 0; font-size: 1rem; opacity: 0.86; }
-        .about-meta { margin-top: 24px; font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
-
-        .catalog-intro { max-width: 820px; margin: 10px auto 50px; text-align: center; }
-        .catalog-intro p { margin-top: 14px; font-size: 0.96rem; opacity: 0.82; }
-
-        .future-section { max-width: 1200px; margin: 0 auto; padding: 20px 20px 30px; }
-        .future-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        .future-card { border: 1px solid var(--card-border); padding: 28px 24px; background: var(--bg-raise); }
-        .future-card .eyebrow { margin-bottom: 10px; display: inline-block; }
-        .future-card h3 { font-size: 1.35rem; margin-bottom: 10px; }
-        .future-card p { font-size: 0.9rem; opacity: 0.78; }
-        .future-label { margin-top: 18px; font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
-
-        /* COMPLEMENTOS — LISTA EDITORIAL INTERACTIVA */
-        .complements-section { max-width: 980px; margin: 10px auto 110px; padding: 50px 20px 0; }
-        .complements-head { text-align: center; max-width: 720px; margin: 0 auto 42px; }
-        .complements-head h2 { margin-top: 6px; }
-        .complements-head p { margin-top: 14px; font-size: .95rem; opacity: .8; }
-        .complements-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-        .complement-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--card-border); background: linear-gradient(165deg, rgba(28, 25, 36, 0.85), rgba(16, 14, 21, 0.95)); border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06); transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-        [data-theme="light"] .complement-card { background: linear-gradient(165deg, #FAF6EE, #F0E9DC); box-shadow: 0 12px 28px rgba(27, 25, 18, 0.07); }
-        .complement-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .complement-card-media { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-bottom: 1px solid var(--card-border); background: #121016; }
-        .complement-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
-        .complement-card:hover .complement-card-media img { transform: scale(1.03); }
-        .complement-card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-        .complement-card-body h3 { font-size: 1.15rem; margin: 6px 0 8px; }
-        .complement-card-body p { font-size: 0.84rem; opacity: 0.8; line-height: 1.5; flex: 1; }
-        .complement-card-prices { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: 'Space Mono', monospace; font-size: 0.62rem; }
-        .complement-card-prices strong { color: var(--title-color); font-size: 0.72rem; }
-        @media (max-width: 860px) { .complements-grid { grid-template-columns: 1fr; } }
-        .complement-item { border-bottom: 1px solid var(--card-border); }
-        .complement-toggle { width: 100%; border: 0; background: transparent; color: var(--title-color); padding: 19px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; text-align: left; }
-        .complement-toggle:hover .complement-toggle-main strong { color: var(--accent); }
-        .complement-toggle-main { display: flex; align-items: center; gap: 16px; min-width: 0; }
-        .complement-toggle-main > span:last-child { display: flex; flex-direction: column; min-width: 0; }
-        .complement-toggle-main strong { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 400; transition: color .25s ease; }
-        .complement-toggle-main small { font-family: 'Space Mono', monospace; font-size: .57rem; letter-spacing: 1px; color: var(--text-color); opacity: .62; margin-top: 3px; text-transform: uppercase; }
-        .complement-code { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: 1.5px; color: var(--accent); flex-shrink: 0; }
-        .complement-toggle-side { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
-        .complement-toggle-side > span { font-family: 'Space Mono', monospace; font-size: .65rem; color: var(--title-color); letter-spacing: 1px; }
-        .complement-toggle-side svg { color: var(--accent); transition: transform .3s ease; }
-        .complement-item.active .complement-toggle-side svg { transform: rotate(45deg); }
-        .complement-panel { display: grid; grid-template-columns: 190px 1fr; gap: 25px; max-height: 0; overflow: hidden; opacity: 0; padding: 0; transition: max-height .45s ease, opacity .35s ease, padding .35s ease; }
-        .complement-item.active .complement-panel { max-height: 280px; opacity: 1; padding: 0 0 24px; }
-        .complement-media { width: 190px; aspect-ratio: 1 / 1; overflow: hidden; background: var(--bg-raise); border: 1px solid var(--card-border); }
-        .complement-media img { width: 100%; height: 100%; display: block; object-fit: cover; }
-        .complement-cta-inline { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 7px 12px; border: 1px solid var(--card-border); color: var(--title-color); text-decoration: none; font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: 1px; text-transform: uppercase; transition: .25s; }
-        .complement-cta-inline:hover { border-color: var(--accent); color: var(--accent); }
-        .complement-copy { align-self: center; }
-        .complement-kicker { font-family: 'Space Mono', monospace; font-size: .6rem; letter-spacing: 1.8px; color: var(--accent); }
-        .complement-copy h3 { font-size: 1.25rem; margin: 6px 0 10px; }
-        .complement-copy p { font-size: .87rem; opacity: .78; max-width: 590px; }
-        .complement-fit { margin-top: 13px; font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: .7px; color: var(--text-color); opacity: .68; line-height: 1.7; }
-        .complement-detail-row { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin-top: 17px; padding-top: 12px; border-top: 1px solid var(--card-border); }
-        .complement-detail-row span { font-family: 'Space Mono', monospace; font-size: .57rem; letter-spacing: 1px; color: var(--text-color); opacity: .7; }
-        .complement-detail-row strong { font-family: 'Space Mono', monospace; font-size: .72rem; color: var(--title-color); white-space: nowrap; }
-        .complements-footer { margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: end; gap: 30px; }
-        .complements-footer p { max-width: 650px; margin-top: 8px; font-size: .8rem; opacity: .7; }
-        .complements-footer a { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--title-color); border: 1px solid var(--title-color); padding: 11px 15px; text-decoration: none; font-family: 'Space Mono', monospace; font-size: .61rem; letter-spacing: 1.2px; text-transform: uppercase; transition: .3s; }
-        .complements-footer a:hover { color: var(--accent); border-color: var(--accent); }
-
-        .pet-future-note { max-width: 920px; margin: 0 auto 70px; padding: 16px 0; border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; color: var(--text-color); }
-        .pet-future-note strong { font-family: 'Clash Display', sans-serif; color: var(--title-color); font-size: 1.05rem; letter-spacing: 1px; text-transform: uppercase; }
-        .pet-future-note > span:last-child { font-size: .82rem; opacity: .72; }
-
-        .quote-section { min-height: 36vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50px 20px; border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); position: relative; }
-        .quote-text { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(1.5rem, 5vw, 2.5rem); color: var(--title-color); max-width: 800px; line-height: 1.35; margin-bottom: 20px; }
-        .quote-author { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-color); }
-
-        /* =========================================
-           4. MANUFACTURA Y CATÁLOGO
-           ========================================= */
-        .materials-section { padding: 90px 20px 90px; max-width: 1100px; margin: 0 auto; }
-        .materials-head { text-align: center; max-width: 560px; margin: 0 auto 60px; }
-        .materials-head p { margin-top: 14px; font-size: 0.95rem; opacity: 0.85; }
-
-        .pilares-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-        .pilar-card { padding: 10px 34px; border-left: 1px solid var(--card-border); text-align: left; }
-        .pilar-card:first-child { border-left: none; padding-left: 0; }
-        .pilar-card .timestamp { display: block; font-size: 0.7rem; color: var(--accent); margin-bottom: 14px; }
-        .pilar-card h3 { font-size: 1.05rem; margin-bottom: 10px; letter-spacing: 1.5px; }
-        .pilar-card p { font-size: 0.9rem; opacity: 0.8; }
-
-        section.portfolio-section { padding: 0 20px 60px; max-width: 1200px; margin: 0 auto; }
-
-        h2.section-title { font-size: clamp(1.6rem, 4vw, 2rem); letter-spacing: 2px; margin-bottom: 10px; text-align: center; }
-
-        .section-divider { margin: 80px 0 50px 0; text-align: left; display: flex; align-items: baseline; gap: 20px; scroll-margin-top: 95px; }
-        .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--card-border); }
-        .section-divider .eyebrow { white-space: nowrap; }
-        .section-divider h2 { font-size: clamp(1.5rem, 4vw, 2rem); color: var(--title-color); margin: 0; letter-spacing: 2px; }
-
-        .collection-grid { display: flex; flex-direction: column; gap: 40px; margin-bottom: 100px; align-items: center; width: 100%; }
-
-        @media (min-width: 900px) {
-            .collection-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; margin-bottom: 130px; align-items: center;}
-            .collection-grid:nth-child(even) .img-container,
-            .collection-grid:nth-child(even) .carousel-wrapper,
-            .collection-grid:nth-child(even) .feature-wrapper { order: 2; }
-            .collection-grid:nth-child(even) .text-container { order: 1; }
+        /* MODALES LEGALES */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s ease;
         }
-
-        .text-container { display: flex; flex-direction: column; justify-content: center; }
-        .text-container .eyebrow { margin-bottom: 12px; }
-        .text-container h3 { font-size: clamp(1.7rem, 4vw, 2.2rem); margin-bottom: 15px; line-height: 1.1; letter-spacing: 1px; }
-        .text-container p { margin-bottom: 15px; font-size: 0.98rem; opacity: 0.85; }
-
-        .price-badge { align-self: flex-start; background: var(--btn-bg); color: var(--btn-text); padding: 13px 26px; font-size: 0.75rem; font-weight: 500; border-radius: 2px; margin-top: 12px; font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.3s; border: 1px solid var(--btn-bg); text-decoration: none; }
-        .price-badge:hover { background: transparent; color: var(--title-color); border-color: var(--title-color); }
-        .petid-link { display:inline-flex; align-items:center; gap:7px; padding:13px 18px; color:var(--accent); text-decoration:none; border:1px solid var(--card-border); font-family:'Space Mono',monospace; font-size:.68rem; letter-spacing:1.5px; text-transform:uppercase; border-radius:2px; transition:.3s; }
-        .petid-link:hover { border-color:var(--accent); color:var(--title-color); }
-
-        /* TABLA DE PRECIOS CON DESTACADO PSICOLÓGICO (DECOY EFFECT) */
-        .price-table { width: 100%; margin-top: 16px; border-top: 1px solid var(--card-border); }
-        .price-row { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 6px; border-bottom: 1px solid var(--card-border); font-family: 'Space Mono', monospace; }
-        .price-row.recommended { background: linear-gradient(90deg, var(--light-leak-1) 0%, transparent 100%); border-left: 2px solid var(--accent); padding-left: 12px; }
-        .badge-popular { display: inline-block; background: var(--accent); color: #121016; font-size: 0.55rem; font-weight: 700; padding: 2px 6px; letter-spacing: 1px; text-transform: uppercase; margin-left: 6px; border-radius: 1px; }
-        .price-row .fmt { font-size: 0.8rem; color: var(--text-color); letter-spacing: 0.5px; }
-        .price-row.recommended .fmt { color: var(--title-color); }
-        .price-row .fmt small { display: block; opacity: 0.65; font-size: 0.68rem; margin-top: 2px; letter-spacing: 0; font-family: 'Outfit', sans-serif; }
-        .price-row .val { font-size: 0.85rem; color: var(--title-color); font-weight: 700; white-space: nowrap; }
-        .price-row.digital .fmt, .price-row.digital .val { opacity: 0.7; }
-
-        .price-line { margin-top: 14px; font-family: 'Space Mono', monospace; font-size: 0.76rem; color: var(--text-color); }
-        .price-line strong { color: var(--title-color); }
-
-        .scarcity-ribbon { display: flex; align-items: center; justify-content: center; gap: 10px; margin: -20px 0 50px; padding: 12px; border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.5px; text-align: center; flex-wrap: wrap; }
-        .scarcity-note { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.5px; opacity: 0.9; }
-        .scarcity-note svg, .scarcity-note i, .scarcity-ribbon svg, .scarcity-ribbon i { flex-shrink: 0; }
-
-        /* IMÁGENES: FOTOGRAMA REVELADO */
-        .carousel-wrapper { width: 100%; position: relative; overflow: hidden; }
-        .carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: 20px; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 15px; }
-        .carousel::-webkit-scrollbar { display: none; }
-        .carousel-slide { flex: 0 0 100%; scroll-snap-align: center; position: relative; width: 100%; }
-
-        .img-container { width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid rgba(237, 230, 214, 0.14); padding: 8px; background: linear-gradient(160deg, rgba(30, 27, 38, 0.85), rgba(14, 12, 18, 0.95)); box-shadow: 0 28px 65px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.09); position: relative; transition: border-color 0.4s ease, box-shadow 0.4s ease; }
-        [data-theme="light"] .img-container { background: #FAF6EE; border-color: rgba(27, 25, 18, 0.12); box-shadow: 0 20px 45px rgba(27,25,18,0.1); }
-        .img-container:hover { border-color: rgba(221, 142, 92, 0.5); box-shadow: 0 32px 72px rgba(0,0,0,0.55), 0 0 34px rgba(221, 142, 92, 0.14); }
-        .img-square { height: auto; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: radial-gradient(circle at 50% 45%, #1A1622 0%, #09080C 100%); border-radius: 3px; position: relative; }
-        .img-square img { object-fit: contain; width: 100%; height: 100%; filter: sepia(0.12) contrast(1.06) saturate(0.92) brightness(0.96); transform: scale(1.035); transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1); }
-        .img-square:hover img { transform: scale(1.03); }
-        .img-square.developed img { transform: scale(1); }
-        .img-square:hover.developed img { transform: scale(1.03); }
-
-        .img-develop-veil { position: absolute; inset: 0; z-index: 3; background: var(--gallery-frame); opacity: 1; pointer-events: none; transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s; }
-        .img-square.developed .img-develop-veil { opacity: 0; }
-
-        .cam-stamp { position: absolute; bottom: 10px; right: 12px; font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 1px; color: var(--accent); opacity: 0.85; text-shadow: 0 0 6px rgba(0,0,0,0.4); pointer-events: none; }
-
-        .slide-caption { margin-top: 12px; padding: 0 2px; text-align: left; font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text-color); opacity: 0.7; letter-spacing: 1.5px; text-transform: uppercase; }
-        .swipe-indicator { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.68rem; color: var(--text-color); letter-spacing: 1px; justify-content: center; font-family: 'Space Mono', monospace; }
-
-        /* MIXTAPE — PRODUCTO DESTACADO */
-        .mixtape-includes { font-family: 'Space Mono', monospace; font-size: .66rem !important; letter-spacing: .6px; color: var(--text-color); opacity: .72 !important; margin-top: 8px !important; }
-        .mixtape-includes strong { color: var(--accent); font-weight: 400; }
-        .mixtape-section-divider { scroll-margin-top: 100px; }
-        .mixtape-lead { margin-top: 5px; font-family: 'Playfair Display', serif; font-style: italic; color: var(--title-color); font-size: 1.02rem; }
-        .mixtape-lead strong { color: var(--accent); font-weight: 400; }
-        .mixtape-feature { scroll-margin-top: 100px; }
-        .mixtape-image img { width: 100%; height: 100%; display: block; object-fit: contain; padding: 0; background: transparent; }
-        .mixtape-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 2px; }
-        .mixtape-meta span { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: 1.4px; border: 1px solid var(--card-border); color: var(--accent); padding: 7px 9px; background: var(--bg-raise); }
-        .mixtape-detail { font-size: .88rem !important; opacity: .72 !important; margin-top: 5px; }
-        .mixtape-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-        .mixtape-actions .price-badge { margin-top: 0; }
-        .mixtape-whatsapp { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-family: 'Space Mono', monospace; font-size: .66rem; letter-spacing: .8px; text-transform: uppercase; text-underline-offset: 4px; }
-        [data-product-key].is-unavailable { opacity: .48 !important; pointer-events: none; cursor: not-allowed !important; text-decoration: none !important; }
-        .availability-note { display: none; margin-top: 10px; font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: 1px; color: var(--text-color); opacity: .72; text-transform: uppercase; }
-        .availability-note.visible { display: block; }
-
-        /* =========================================
-           5. REPRODUCTOR DE AUDIO (STUDIO PRE-AMP)
-           ========================================= */
-        .audio-player-wrapper {
-            margin-top: 20px; padding: 22px 22px 20px; border: 1px solid rgba(237, 230, 214, 0.15); border-radius: 6px;
-            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(221, 142, 92, 0.12), transparent 65%), linear-gradient(155deg, rgba(28, 24, 36, 0.94), rgba(13, 11, 17, 0.97));
-            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-            position: relative; transition: border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-        [data-theme="light"] .audio-player-wrapper {
-            background: linear-gradient(155deg, #FAF6EE, #EFE8DA);
-            box-shadow: 0 16px 36px rgba(27, 25, 18, 0.08);
-        }
-        .audio-player-wrapper.is-playing {
-            border-color: rgba(221, 142, 92, 0.58);
-            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 34px rgba(221, 142, 92, 0.16);
-        }
-        .waveform-wrapper { width: 100%; height: 56px; margin-bottom: 16px; padding: 4px 8px; border-radius: 4px; background: rgba(7, 6, 10, 0.55); border: 1px solid rgba(237, 230, 214, 0.06); }
-        [data-theme="light"] .waveform-wrapper { background: rgba(27, 25, 18, 0.05); border-color: rgba(27, 25, 18, 0.08); }
-        #waveform-real { width: 100%; height: 100%; }
-        .play-controls { display: flex; align-items: center; gap: 15px; }
-        .play-btn-custom { background: linear-gradient(135deg, #F0AA7A, var(--accent)); border: none; border-radius: 50%; width: 46px; height: 46px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.25s ease; flex-shrink: 0; box-shadow: 0 8px 22px rgba(221, 142, 92, 0.32); }
-        .play-btn-custom:hover { transform: scale(1.06); filter: brightness(1.06); }
-        .play-btn-custom svg { fill: #121016; width: 15px; margin-left: 2px; transition: 0.25s; }
-        .audio-status { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--title-color); opacity: 0.94; }
-
-        /* BARRA FIJA INTELIGENTE — solo móvil, aparece tras pasar el Hero */
-        .sticky-cta { display: none; }
-        @media (max-width: 900px) {
-            .sticky-cta {
-                display: flex; gap: 8px; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 9997;
-                background: var(--nav-bg); backdrop-filter: blur(15px); border-top: 1px solid var(--card-border);
-                padding: 10px 14px; padding-bottom: calc(10px + env(safe-area-inset-bottom));
-                opacity: 0; transform: translateY(100%); pointer-events: none; transition: opacity 0.28s ease, transform 0.28s ease;
-            }
-            .sticky-cta.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-            .sticky-cta a {
-                flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
-                background: var(--accent); color: #14121a; text-decoration: none; padding: 11px 10px;
-                font-family: 'Space Mono', monospace; font-size: 0.66rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase;
-                border-radius: 2px;
-            }
-            .sticky-cta a.sticky-secondary {
-                flex: 0 0 auto; background: transparent; color: var(--title-color); border: 1px solid var(--card-border); font-weight: 400; padding: 11px 12px;
-            }
-            body { padding-bottom: 66px; }
-        }
-
-        /* =========================================
-           7. FAQ & FOOTER
-           ========================================= */
-        .faq-section { max-width: 760px; margin: 0 auto; padding: 0 20px 100px; }
-        .faq-item { border-bottom: 1px solid var(--card-border); }
-        .faq-question { width: 100%; text-align: left; padding: 20px 0; background: transparent; border: none; color: var(--title-color); font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 400; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 20px; }
-        .faq-icon { transition: transform 0.4s ease; color: var(--accent); opacity: 0.8; flex-shrink: 0; }
-        .faq-item.active .faq-icon { transform: rotate(180deg); opacity: 1; }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; padding: 0; font-size: 0.92rem; opacity: 0.8; }
-        .faq-item.active .faq-answer { max-height: 400px; padding-bottom: 20px; }
-
-        footer { text-align: center; padding: 90px 20px 40px 20px; border-top: 1px solid var(--card-border); }
-        .btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; margin: 30px 0; }
-        @media (min-width: 600px) { .btn-group { flex-direction: row; justify-content: center; } }
-
-        .cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; width: 100%; max-width: 280px; border: 1px solid var(--title-color); transition: 0.3s; border-radius: 2px; }
-        .primary { background: var(--title-color); color: var(--bg-color); }
-        .secondary { background: transparent; color: var(--title-color); }
-        .primary:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
-        .secondary:hover { background: var(--title-color); color: var(--bg-color); }
-
-        .delivery-info { display: flex; flex-direction: column; gap: 30px; margin: 55px auto; max-width: 700px; text-align: center; }
-        @media (min-width: 600px) { .delivery-info { flex-direction: row; text-align: left; gap: 50px; } }
-
-        .delivery-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
-        @media (min-width: 600px) { .delivery-item { align-items: flex-start; } }
-        .delivery-item h4 { font-size: 0.9rem; color: var(--title-color); margin-bottom: 6px; letter-spacing: 1.5px; }
-        .delivery-item p { font-size: 0.88rem; opacity: 0.8; margin: 0; line-height: 1.5; }
-        .delivery-item a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
-        .delivery-item svg, .delivery-item i { color: var(--accent) !important; }
-
-        .micro-footer { padding-top: 40px; border-top: 1px solid var(--card-border); font-family: 'Space Mono', monospace; font-size: 0.68rem; opacity: 0.55; display: flex; flex-direction: column; gap: 12px; align-items: center; letter-spacing: 1px; text-transform: uppercase; }
-        .legal-links { display: flex; gap: 15px; }
-        .legal-links button { background: none; border: none; color: inherit; font-family: inherit; font-size: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; transition: 0.3s; }
-        .legal-links button:hover { color: var(--accent); }
-
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 100002; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.4s; }
         .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-content { background: var(--bg-color); border: 1px solid var(--card-border); width: 90%; max-width: 500px; padding: 40px 30px; position: relative; transform: translateY(20px); transition: 0.4s; border-radius: 2px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
-        .modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--title-color); cursor: pointer; transition: 0.3s; }
-        .modal-close:hover { transform: rotate(90deg); color: var(--accent); }
-        .modal-content h3 { font-size: 1.6rem; margin-bottom: 20px; font-family: 'Playfair Display', serif; font-style: italic; text-transform: none; letter-spacing: normal; }
-        .modal-content p { font-size: 0.92rem; margin-bottom: 15px; }
-
-        .fade-in { opacity: 0; transform: translateY(20px); transition: 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            width: min(480px, 100%);
+            padding: 32px 28px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            border: 0;
+            background: transparent;
+            color: var(--title);
+            cursor: pointer;
+        }
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--title);
+            margin-bottom: 14px;
+        }
+        .modal-content p { font-size: 0.92rem; margin-bottom: 12px; }
 
         /* =========================================
-           8. OPTIMIZACIÓN MÓVIL
+           9. RESPONSIVO MÓVIL
            ========================================= */
-        @media (max-width: 768px) {
-            .navbar { padding: 15px 20px; grid-template-columns: 1fr auto; }
-            .nav-brand { font-size: 1rem; }
-            .nav-links { display: none; }
-            .nav-actions { gap: 8px; }
+        @media (max-width: 900px) {
+            .nav-links, .nav-cta { display: none; }
             .nav-menu-btn { display: inline-flex; }
-            .mobile-nav-panel { position: fixed; top: 96px; left: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--nav-bg); backdrop-filter: blur(15px); border: 1px solid var(--card-border); transform: translateY(-12px); opacity: 0; visibility: hidden; pointer-events: none; transition: 0.25s ease; z-index: 9998; }
-            .mobile-nav-panel.active { transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
-            .mobile-nav-panel a { color: var(--title-color); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 13px 12px; border-bottom: 1px solid var(--card-border); }
-            .mobile-nav-panel a:last-child { border-bottom: none; }
-            .hero { padding-top: 104px; min-height: auto; padding-bottom: 36px; }
-            .hero h1 { font-size: clamp(2.6rem, 13vw, 4.4rem); transform: scaleX(1); }
-            .hero-frame-mark { font-size: 0.52rem; }
-            .hero-frame-mark.tl { top: 96px; left: 16px; }
-            .hero-frame-mark.br { display: none; }
-            .subtitle-hero { letter-spacing: 0.28em; margin-right: -0.28em; font-size: 0.58rem; }
-            .hero-cards { grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
-            .hero-card { flex-direction: row; align-items: stretch; }
-            .hero-card-media { width: 106px; flex-shrink: 0; aspect-ratio: 1 / 1; border-bottom: none; border-right: 1px solid var(--card-border); }
-            .hero-card-tag { top: 5px; left: 5px; font-size: 0.45rem; padding: 2px 5px; }
-            .hero-card-body { padding: 10px 12px; justify-content: center; }
-            .hero-card-title { font-size: 0.86rem; }
-            .hero-card-price { font-size: 0.66rem; }
-            .hero-card-desc { font-size: 0.72rem; }
-            .hero-trust-strip { font-size: 0.54rem; gap: 6px 12px; }
-            .valentine-section { padding: 36px 15px 10px; margin-bottom: 42px; }
-            .quote-section { padding: 50px 20px; min-height: 34vh; }
-            .materials-section { padding: 70px 15px 60px; }
-            .pilares-grid { grid-template-columns: 1fr; gap: 30px; }
-            .pilar-card { border-left: none; border-top: 1px solid var(--card-border); padding: 26px 0 0; }
-            .pilar-card:first-child { border-top: none; padding-top: 0; }
-            section.portfolio-section { padding: 0 15px 60px; }
-            .section-divider { margin: 60px 0 40px 0; flex-direction: column; align-items: flex-start; gap: 6px; }
-            .section-divider::after { display: none; }
-            .collection-grid { gap: 30px; margin-bottom: 70px; }
-            .text-container h3 { font-size: 1.7rem; margin-bottom: 10px; }
-            .price-badge { padding: 11px 20px; font-size: 0.7rem; margin-top: 6px; }
-            .petid-link { padding: 11px 14px; font-size: .66rem; }
-            .mixtape-actions { align-items: flex-start; flex-direction: column; width: 100%; }
-            .mixtape-actions .price-badge { width: 100%; text-align: center; }
-            .hero-copy { max-width: 92%; }
-            .hero-actions { width: 100%; }
-            .hero-actions a { width: 100%; max-width: 320px; }
-            .about-section { padding: 75px 20px 60px; }
-            .mixtape-includes { font-size: .59rem !important; }
-            .complements-section { margin: 0 auto 80px; padding: 40px 15px 0; }
-            .complement-toggle { padding: 16px 0; }
-            .complement-toggle-main { gap: 11px; }
-            .complement-toggle-main strong { font-size: .92rem; }
-            .complement-toggle-main small { font-size: .52rem; }
-            .complement-toggle-side { gap: 9px; }
-            .complement-toggle-side > span { font-size: .59rem; }
-            .complement-panel { grid-template-columns: 105px 1fr; gap: 15px; }
-            .complement-item.active .complement-panel { max-height: 205px; }
-            .complement-media { width: 105px; }
-            .complement-copy h3 { font-size: 1.05rem; }
-            .complement-copy p { font-size: .78rem; }
-            .complement-fit { font-size: .52rem; }
-            .complement-detail-row { margin-top: 11px; padding-top: 9px; }
-            .complement-detail-row span { font-size: .5rem; }
-            .complement-detail-row strong { font-size: .63rem; }
-            .complements-footer { flex-direction: column; align-items: stretch; gap: 18px; }
-            .complements-footer a { justify-content: center; width: 100%; }
-            .pet-future-note { margin: 0 15px 60px; gap: 8px 12px; }
-            .pet-future-note > span:last-child { width: 100%; }
-            .future-grid { grid-template-columns: 1fr; }
-            .audio-player-wrapper { padding: 20px; }
-            footer { padding: 60px 20px 30px 20px; }
-            .btn-group { gap: 10px; margin: 20px 0; }
-            .cta-btn { padding: 12px 20px; font-size: 0.7rem; }
-            .delivery-info { margin: 30px auto; gap: 25px; }
+            .hero { padding: 28px 0 56px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+            .hero-visual { order: -1; }
+            .hero-photo-frame { aspect-ratio: 4 / 3; }
+            .hero-text { text-align: center; }
+            .hero-lead { margin-left: auto; margin-right: auto; }
+            .hero-cta-row { justify-content: center; }
+            .hero-trust-card { margin-left: auto; margin-right: auto; justify-content: center; }
+            .catalog-grid, .experience-grid, .packs-grid, .steps-grid { grid-template-columns: 1fr; }
+            .pet-strip { grid-template-columns: 72px 1fr; }
+            .pet-strip img { width: 72px; height: 72px; }
+            .pet-strip-actions { grid-column: 1 / -1; }
+            .band { padding: 60px 0; }
+        }
+        @media (max-width: 520px) {
+            .container { width: calc(100% - 32px); }
+            .hero-cta-row .btn-main, .hero-cta-row .btn-ghost { width: 100%; }
+            .top-bar { font-size: 0.62rem; }
         }
     </style>
-
 </head>
 <body>
 
-    <div id="particles-js"></div>
-    <div id="scroll-progress"></div>
-
-    <div id="preloader">
-        <div class="preloader-text">ETÉREO</div>
-        <div class="preloader-code mono">REVELANDO · GDL·MX</div>
+    <div class="top-bar">
+        <strong>14 de Febrero</strong> · Pedidos abiertos · Pick-up sin costo en Guadalajara · Envíos a todo México
     </div>
-
-    <a href="#san-valentin" class="promo-bar" aria-label="Especial de San Valentín Etéreo">
-        <div class="promo-track">
-            <span class="promo-seq"><span class="promo-pill">14 DE FEB</span> Pedidos abiertos para San Valentín · Dúo Llaveros Cassette NFC <strong>2×$149 MXN</strong> · Mixtape NFC <strong>$299 MXN</strong> · Pick-up sin costo en GDL →</span>
-            <span class="promo-seq" aria-hidden="true"><span class="promo-pill">14 DE FEB</span> Pedidos abiertos para San Valentín · Dúo Llaveros Cassette NFC <strong>2×$149 MXN</strong> · Mixtape NFC <strong>$299 MXN</strong> · Pick-up sin costo en GDL →</span>
-            <span class="promo-seq" aria-hidden="true"><span class="promo-pill">14 DE FEB</span> Pedidos abiertos para San Valentín · Dúo Llaveros Cassette NFC <strong>2×$149 MXN</strong> · Mixtape NFC <strong>$299 MXN</strong> · Pick-up sin costo en GDL →</span>
-            <span class="promo-seq" aria-hidden="true"><span class="promo-pill">14 DE FEB</span> Pedidos abiertos para San Valentín · Dúo Llaveros Cassette NFC <strong>2×$149 MXN</strong> · Mixtape NFC <strong>$299 MXN</strong> · Pick-up sin costo en GDL →</span>
-        </div>
-    </a>
 
     <nav class="navbar" id="navbar">
-        <a class="nav-brand" href="#inicio" aria-label="ETÉREO, inicio">ETÉREO</a>
-        <div class="nav-links" aria-label="Navegación principal">
-            <a href="#san-valentin">14 de Feb</a>
-            <a href="#mixtape">Mixtape</a>
-            <a href="#complementos">Llaveros</a>
-            <a href="#colecciones">Cuadros</a>
-            <a href="#mascotas">Mascotas</a>
-            <a href="#estudio">Estudio</a>
-        </div>
-        <div class="nav-actions">
-            <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="Abrir menú" aria-expanded="false">
-                <i data-lucide="menu" size="16"></i>
-            </button>
-            <button type="button" class="theme-btn" id="theme-btn" aria-label="Cambiar entre modo Alba y Ocaso">
-                <i data-lucide="sun" size="12" id="theme-icon"></i> <span id="theme-text">Modo Alba</span>
-            </button>
+        <div class="container nav-inner">
+            <a class="nav-brand" href="#inicio">ETÉREO</a>
+
+            <div class="nav-links" aria-label="Navegación principal">
+                <a href="#colecciones">Productos</a>
+                <a href="#experiencia">Escuchar demo</a>
+                <a href="#san-valentin">Paquetes 14 Feb</a>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#faq">Preguntas</a>
+            </div>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-btn" id="theme-btn" aria-label="Cambiar entre modo Alba y Ocaso">
+                    <i data-lucide="sun" size="14" id="theme-icon"></i>
+                    <span id="theme-text">Alba</span>
+                </button>
+                <a href="#colecciones" class="nav-cta">Elegir regalo</a>
+                <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+                    <i data-lucide="menu" size="18"></i>
+                </button>
+            </div>
         </div>
     </nav>
+
     <div class="mobile-nav-panel" id="mobile-nav-panel">
-        <a href="#san-valentin">Especial 14 de Febrero</a>
-        <a href="#mixtape">Mixtape NFC ($299)</a>
-        <a href="#complementos">Llaveros NFC (Dúo 2×$149)</a>
-        <a href="#colecciones">Cuadros Sonora y Estelar</a>
-        <a href="#mascotas">Mascotas · Pet ID</a>
-        <a href="#estudio">Estudio</a>
+        <a href="#colecciones">Productos</a>
+        <a href="#experiencia">Escuchar demo</a>
+        <a href="#san-valentin">Paquetes 14 de Febrero</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#faq">Preguntas frecuentes</a>
     </div>
 
-    <div class="sticky-cta" id="sticky-cta">
-        <a href="#san-valentin" class="sticky-secondary">14 Feb</a>
-        <a href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20hacer%20un%20pedido%20para%20San%20Valent%C3%ADn." id="sticky-wa-link" target="_blank" rel="noopener noreferrer">
-            <i data-lucide="message-circle" size="15"></i> Pedir por WhatsApp
-        </a>
-    </div>
+    <!-- 1. HERO 50/50 LIMPIO -->
+    <header class="hero" id="inicio">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="eyebrow">Hecho en Guadalajara · Tecnología NFC invisible</span>
+                <h1>Recuerdos que puedes tocar y <em>volver a escuchar.</em></h1>
+                <p class="hero-lead">
+                    Convertimos tu voz, tus canciones o el cielo exacto de una noche especial en objetos físicos diseñados para quedarse contigo.
+                </p>
 
-    <header class="hero fade-in" id="inicio">
-        <span class="hero-frame-mark tl mono">EST. 2026 · GDL·MX</span>
-        <span class="hero-frame-mark br mono">EDICIÓN 14 FEB<br>REC ●</span>
-        <h1>ETÉREO</h1>
-        <div class="subtitle-hero">Cápsulas del tiempo</div>
-        <p class="hero-copy">Objetos físicos que <em>se escuchan</em> y permanecen: tu voz, tus canciones o el cielo de una noche exacta con tecnología NFC invisible.</p>
+                <div class="hero-cta-row">
+                    <a href="#colecciones" class="btn-main">Explorar regalos <i data-lucide="arrow-right" size="16"></i></a>
+                    <a href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer" class="btn-ghost">Probar Mixtape en vivo <i data-lucide="arrow-up-right" size="15"></i></a>
+                </div>
 
-        <div class="hero-cards" aria-label="Piezas principales de Etéreo">
-            <a href="#mixtape" class="hero-card featured">
-                <div class="hero-card-media">
-                    <img src="./cassette-etereo.png" alt="Mixtape NFC con base minimalista de Etéreo">
-                    <span class="hero-card-tag">Estrella 14 Feb</span>
+                <div class="hero-trust-card" aria-label="Garantías Etéreo">
+                    <span class="hero-trust-item"><i data-lucide="eye" size="15"></i> Vista previa antes de fabricar</span>
+                    <span class="hero-trust-item"><i data-lucide="map-pin" size="15"></i> Pick-up $0 en GDL</span>
+                    <span class="hero-trust-item"><i data-lucide="truck" size="15"></i> Envíos a todo México</span>
                 </div>
-                <div class="hero-card-body">
-                    <div class="hero-card-top">
-                        <span class="hero-card-title">Mixtape NFC</span>
-                        <span class="hero-card-price">$299 MXN</span>
-                    </div>
-                    <span class="hero-card-desc">Cassette físico + base + tu nota de voz y 6 canciones dedicadas.</span>
-                </div>
-            </a>
+            </div>
 
-            <a href="#complementos" class="hero-card">
-                <div class="hero-card-media">
-                    <img src="./llavero-cassette.png" alt="Llaveros Cassette NFC Etéreo">
-                    <span class="hero-card-tag">Entrega inmediata</span>
+            <div class="hero-visual">
+                <div class="hero-photo-frame">
+                    <img src="./cassette-etereo.png" alt="Mixtape NFC física con base minimalista de Etéreo">
+                    <a href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer" class="hero-photo-pill">
+                        <span>Mixtape NFC · Tu voz y 6 canciones</span>
+                        <strong>$299 →</strong>
+                    </a>
                 </div>
-                <div class="hero-card-body">
-                    <div class="hero-card-top">
-                        <span class="hero-card-title">Dúo Llaveros NFC</span>
-                        <span class="hero-card-price">2×$149 MXN</span>
-                    </div>
-                    <span class="hero-card-desc">Llaveros cassette o vinilo con chip NFC · sueltos desde $59.</span>
-                </div>
-            </a>
-
-            <a href="#colecciones" class="hero-card">
-                <div class="hero-card-media">
-                    <img src="./onda-sonora.png" alt="Cuadros Sonora y Mapa Estelar de Etéreo">
-                    <span class="hero-card-tag">Cuadros &amp; Digital</span>
-                </div>
-                <div class="hero-card-body">
-                    <div class="hero-card-top">
-                        <span class="hero-card-title">Arte en Pared</span>
-                        <span class="hero-card-price">Desde $179</span>
-                    </div>
-                    <span class="hero-card-desc">Onda sonora NFC o mapa estelar exacto · versión digital $49 (&lt;24h).</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="hero-actions">
-            <a href="#san-valentin" class="primary">Ver regalos 14 de Febrero →</a>
-            <a href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer">Probar demo Mixtape <i data-lucide="arrow-up-right" size="14"></i></a>
-        </div>
-
-        <div class="hero-trust-strip" aria-label="Garantías y entregas">
-            <span><strong>✓</strong> Apruebas tu vista previa antes de fabricar</span>
-            <span><strong>✓</strong> Pick-up $0 en GDL (Ciberdragon)</span>
-            <span><strong>✓</strong> Envíos a todo México</span>
+            </div>
         </div>
     </header>
 
-    <!-- ESPECIAL 14 DE FEBRERO — OFERTAS CLARAS DE ALTA CONVERSIÓN -->
-    <section class="valentine-section fade-in" id="san-valentin" aria-labelledby="sv-title">
-        <div class="valentine-head">
-            <span class="eyebrow">Especial 14 de Febrero · Stock y cupos limitados</span>
-            <h2 class="section-title" id="sv-title">Regalos que se escuchan</h2>
-            <p>Tres opciones listas para dedicar sin vueltas: precio claro, personalización guiada y entrega en Guadalajara o envío nacional.</p>
-        </div>
-
-        <div class="valentine-grid">
-            <article class="valentine-card">
-                <span class="valentine-badge">Stock listo · Pareja</span>
-                <h3>Dúo Llaveros Cassette NFC</h3>
-                <div class="valentine-price-row">
-                    <span class="valentine-price">$149 MXN</span>
-                    <span class="valentine-strike">$198</span>
-                    <span class="valentine-save">Ahorras $49</span>
-                </div>
-                <p>Dos llaveros tipo cassette con chip NFC (uno para cada quien) para abrir su canción o playlist con solo acercar el celular.</p>
-                <ul class="valentine-list">
-                    <li><strong>✓ 2 piezas</strong> listas en stock (entrega inmediata en GDL)</li>
-                    <li><strong>✓ Compatible</strong> con Spotify, YouTube Music y Apple Music</li>
-                    <li><strong>✓ Sin apps:</strong> solo acerca tu celular desbloqueado</li>
-                </ul>
-                <div class="valentine-cta-group">
-                    <a class="valentine-cta" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20D%C3%BAo%20de%20Llaveros%20Cassette%20NFC%20(2x%24149%20MXN)%20para%20San%20Valent%C3%ADn.%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Dúo 2×$149 <i data-lucide="message-circle" size="14"></i></a>
-                    <a class="valentine-sublink" href="#complementos">Ver todos los llaveros ↓</a>
-                </div>
-            </article>
-
-            <article class="valentine-card recommended">
-                <span class="valentine-badge">★ Más elegido 14 Feb</span>
-                <h3>Mixtape NFC + Base</h3>
-                <div class="valentine-price-row">
-                    <span class="valentine-price">$299 MXN</span>
-                    <span class="valentine-save">Experiencia completa</span>
-                </div>
-                <p>Nuestro objeto estrella: cassette físico personalizado con base minimalista y página privada con tu nota de voz antes de 6 canciones.</p>
-                <ul class="valentine-list">
-                    <li><strong>✓ Cassette físico</strong> personalizado + base de exhibición</li>
-                    <li><strong>✓ Tu nota de voz</strong> + Side A y Side B (6 canciones)</li>
-                    <li><strong>✓ NFC integrado:</strong> cada toque abre la dedicatoria</li>
-                </ul>
-                <div class="valentine-cta-group">
-                    <a class="valentine-cta" data-product-key="Mixtape" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20crear%20una%20Mixtape%20NFC%20(%24299%20MXN)%20para%20San%20Valent%C3%ADn.%0A%E2%80%A2%20Para%20qui%C3%A9n%20es%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Crear mi Mixtape ($299) <i data-lucide="message-circle" size="14"></i></a>
-                    <a class="valentine-sublink" href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer">Probar ejemplo interactivo <i data-lucide="arrow-up-right" size="12"></i></a>
-                </div>
-            </article>
-
-            <article class="valentine-card">
-                <span class="valentine-badge">Combo · Ahorro</span>
-                <h3>Cuadro 13×18 + Llavero NFC</h3>
-                <div class="valentine-price-row">
-                    <span class="valentine-price">$269 MXN</span>
-                    <span class="valentine-strike">$298</span>
-                    <span class="valentine-save">Ahorras $29</span>
-                </div>
-                <p>Cuadro Galería 13×18 cm (Onda Sonora NFC o Mapa Estelar exacto) combinado con un llavero NFC Cara B o Surco.</p>
-                <ul class="valentine-list">
-                    <li><strong>✓ Cuadro 13×18 cm</strong> enmarcado (Sonoro o Astronómico)</li>
-                    <li><strong>✓ 1 Llavero NFC</strong> incluido a precio preferencial</li>
-                    <li><strong>✓ Vista previa digital</strong> antes de imprimir y enmarcar</li>
-                </ul>
-                <div class="valentine-cta-group">
-                    <a class="valentine-cta" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20Combo%20Cuadro%2013x18%20%2B%20Llavero%20NFC%20(%24269%20MXN)%20para%20San%20Valent%C3%ADn.%0A%E2%80%A2%20Cuadro%20(Sonoro%20%2F%20Mapa%20Estelar)%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Combo ($269) <i data-lucide="message-circle" size="14"></i></a>
-                    <a class="valentine-sublink" href="#colecciones">Ver cuadros y tamaños ↓</a>
-                </div>
-            </article>
-        </div>
-
-        <div class="steps-strip" aria-label="Cómo hacer tu pedido en 3 pasos">
-            <div class="step-box">
-                <span>01 · PERSONALIZAS</span>
-                <strong>Nos compartes tu recuerdo</strong>
-                <p>Envías tus canciones, nota de voz o fecha exacta desde el formulario o WhatsApp en menos de 2 minutos.</p>
-            </div>
-            <div class="step-box">
-                <span>02 · APRUEBAS</span>
-                <strong>Ves tu diseño antes de fabricar</strong>
-                <p>Recibes una vista previa digital para confirmar textos y detalles antes de pasar a manufactura.</p>
-            </div>
-            <div class="step-box">
-                <span>03 · RECIBES</span>
-                <strong>Entregas claras, sin sorpresas</strong>
-                <p>Pick-up gratis ($0) en Ciberdragon (GDL), envío local Casa Blanca (mié/sáb) o Estafeta a todo México.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="portfolio-section">
-
-        <!-- =========================================
-             1. MIXTAPE — EXPERIENCIA ESTRELLA
-             ========================================= -->
-        <div class="section-divider fade-in mixtape-section-divider" style="margin-top: 20px;">
-            <span class="eyebrow">Experiencia 01 · Estrella 14 Feb</span>
-            <h2>Mixtape</h2>
-        </div>
-
-        <div class="collection-grid mixtape-feature fade-in" id="mixtape">
-            <div class="img-container">
-                <div class="img-square mixtape-image">
-                    <img src="./cassette-etereo.png" alt="Cassette Mixtape de Etéreo" loading="lazy">
-                    <div class="img-develop-veil"></div>
-                    <span class="cam-stamp mono">ETÉREO·MIXTAPE</span>
-                </div>
-            </div>
-            <div class="text-container">
-                <span class="eyebrow">Experiencia sonora · objeto de exhibición</span>
-                <h3>Hubo un tiempo en que dedicar una canción significaba dedicar tiempo.</h3>
-                <p class="mixtape-lead">Elegías cada canción pensando en alguien. <strong>Volvamos a hacerlo.</strong></p>
-                <p>Tu selección convertida en un cassette físico con chip NFC y una experiencia web privada con tu nota de voz antes de la música.</p>
-                <p class="mixtape-includes"><strong>Incluye:</strong> cassette personalizado + base minimalista de exhibición + experiencia digital privada.</p>
-                <div class="mixtape-meta" aria-label="Características de Mixtape">
-                    <span>CASSETTE</span>
-                    <span>NFC</span>
-                    <span>BASE</span>
-                    <span>$299 MXN</span>
-                </div>
-                <p class="mixtape-detail">Una forma de regalar música con intención: elegir, ordenar y dedicar también forma parte del regalo.</p>
-                <div class="mixtape-actions">
-                    <a class="price-badge mixtape-link" href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer" data-product-key="Mixtape" aria-label="Explorar el ejemplo interactivo de Mixtape">Probar ejemplo interactivo <i data-lucide="arrow-up-right" size="14"></i></a>
-                    <a class="mixtape-whatsapp" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20una%20Mixtape%20de%20%24299%20MXN." data-product-key="Mixtape" target="_blank" rel="noopener noreferrer">Crear la mía ($299) <i data-lucide="message-circle" size="14"></i></a>
-                </div>
-                <div class="trust-line">✓ Apruebas etiqueta y orden antes de entregar · Pick-up $0 en GDL · Envíos a todo México</div>
-            </div>
-        </div>
-
-        <!-- =========================================
-             2. LLAVEROS NFC — STOCK INMEDIATO (IMPULSE BUY)
-             ========================================= -->
-        <section class="complements-section fade-in" id="complementos" aria-labelledby="complementos-title" style="margin: 10px auto 80px; padding: 20px 0 0;">
-            <div class="complements-head">
-                <span class="eyebrow">Colección 02 · Stock inmediato en GDL</span>
-                <h2 class="section-title" id="complementos-title">Llaveros NFC para llevar tu historia</h2>
-                <p>Pídelos en <strong>Dúo Pareja (2×$149 MXN)</strong>, como <strong>pieza suelta</strong> (recoge en Ciberdragon desde 1 pieza, o envío desde 2 piezas) o añádelos con <strong>precio especial</strong> a cualquier cuadro, Mixtape o Pet ID.</p>
+    <!-- 2. CATÁLOGO PRINCIPAL — CADA PRODUCTO UNA SOLA VEZ -->
+    <section class="band alt" id="colecciones">
+        <div class="container">
+            <div class="band-head">
+                <span class="eyebrow">Catálogo Etéreo</span>
+                <h2 class="section-h2">Elige la forma de tu <em>recuerdo</em></h2>
+                <p class="section-sub">Cuatro formatos pensados para regalar sin complicaciones. Todos incluyen revisión previa antes de fabricar.</p>
             </div>
 
-            <div class="duo-banner">
-                <div class="duo-banner-copy">
-                    <span class="eyebrow">Promoción 14 de Febrero · Listos para entregar</span>
-                    <strong>Dúo Llaveros NFC · 2×$149 MXN</strong>
-                    <p>Elige 2 llaveros Cara B (Cassette) o Surco (Vinilo) con chip NFC para regalar en pareja. Ahorras hasta $49 MXN.</p>
-                </div>
-                <a href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20D%C3%BAo%20de%20Llaveros%20NFC%20(2x%24149%20MXN).%0A%E2%80%A2%20Estilos%20(Cassette%20%2F%20Vinilo)%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">
-                    Pedir Dúo 2×$149 <i data-lucide="message-circle" size="14"></i>
-                </a>
-            </div>
+            <div class="catalog-grid">
+                <!-- 1. MIXTAPE -->
+                <article class="product-card" id="mixtape">
+                    <div class="product-media">
+                        <img src="./cassette-etereo.png" alt="Cassette Mixtape NFC de Etéreo" loading="lazy">
+                        <span class="product-tag star">Estrella 14 Feb</span>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-top">
+                            <h3>Mixtape NFC + Base</h3>
+                            <span class="product-price">$299 MXN</span>
+                        </div>
+                        <p class="product-desc">Un cassette físico personalizado con su base minimalista. Al acercar el celular reproduce tu nota de voz y despliega 6 canciones dedicadas.</p>
+                        <div class="product-meta-line">Incluye cassette físico + base + experiencia web privada</div>
+                        <div class="product-actions">
+                            <a class="btn-main mixtape-whatsapp" data-product-key="Mixtape" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20crear%20una%20Mixtape%20NFC%20(%24299%20MXN).%0A%E2%80%A2%20Para%20qui%C3%A9n%20es%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Crear mi Mixtape</a>
+                            <a class="btn-ghost mixtape-link" data-product-key="Mixtape" href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer">Ver demo ↗</a>
+                        </div>
+                        <span class="availability-note" data-availability-note="Mixtape">Actualmente no disponible</span>
+                    </div>
+                </article>
 
-            <div class="complements-grid">
-                <article class="complement-card">
-                    <div class="complement-card-media">
+                <!-- 2. LLAVEROS NFC -->
+                <article class="product-card" id="complementos">
+                    <div class="product-media">
                         <img src="./llavero-cassette.png" alt="Llavero cassette NFC de Etéreo" loading="lazy">
+                        <span class="product-tag">Stock inmediato</span>
                     </div>
-                    <div class="complement-card-body">
-                        <span class="complement-kicker">01 · SONIDO · NFC</span>
-                        <h3>Cara B NFC</h3>
-                        <p>Llavero tipo cassette con chip NFC para abrir su canción o experiencia sonora con solo acercar el celular.</p>
-                        <div class="complement-card-prices">
-                            <span>Suelto <strong>$99 MXN</strong></span>
-                            <span>Complemento <strong>+$80 MXN</strong></span>
+                    <div class="product-body">
+                        <div class="product-top">
+                            <h3>Llaveros NFC</h3>
+                            <span class="product-price">Dúo 2×$149</span>
                         </div>
-                        <a class="complement-cta-inline" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20el%20llavero%20Cara%20B%20NFC%20(%2499%20MXN)." target="_blank" rel="noopener noreferrer">Pedir Cara B NFC <i data-lucide="message-circle" size="12"></i></a>
+                        <p class="product-desc">Cassette Cara B, vinilo Surco o Corazón a Dos. Acerca el celular para abrir su canción en Spotify, YouTube o Apple Music sin apps.</p>
+                        <div class="product-meta-line">Sueltos desde $59 · Complemento desde +$45 · Dúo NFC 2×$149</div>
+                        <div class="product-actions">
+                            <a class="btn-main" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20el%20D%C3%BAo%20de%20Llaveros%20NFC%20(2x%24149%20MXN).%0A%E2%80%A2%20Estilos%20(Cassette%20%2F%20Vinilo)%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Dúo 2×$149</a>
+                            <a class="btn-ghost" href="#san-valentin">Ver sueltos</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="complement-card">
-                    <div class="complement-card-media">
-                        <img src="./vinilo-nfc.png" alt="Vinilo NFC de Etéreo" loading="lazy">
+                <!-- 3. COLECCIÓN SONORA -->
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="./onda-sonora.png" alt="Cuadro de Onda Sonora NFC de Etéreo" loading="lazy">
+                        <span class="product-tag">NFC + QR</span>
                     </div>
-                    <div class="complement-card-body">
-                        <span class="complement-kicker">02 · MEMORIA DIGITAL · NFC</span>
-                        <h3>Surco NFC</h3>
-                        <p>Llavero tipo vinilo con chip NFC para llevar tu canción, dedicatoria o experiencia digital contigo a todos lados.</p>
-                        <div class="complement-card-prices">
-                            <span>Suelto <strong>$89 MXN</strong></span>
-                            <span>Complemento <strong>+$70 MXN</strong></span>
+                    <div class="product-body">
+                        <div class="product-top">
+                            <h3>Cuadro Soundwave</h3>
+                            <span class="product-price">Desde $179</span>
                         </div>
-                        <a class="complement-cta-inline" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20el%20llavero%20Surco%20NFC%20(%2489%20MXN)." target="_blank" rel="noopener noreferrer">Pedir Surco NFC <i data-lucide="message-circle" size="12"></i></a>
+                        <p class="product-desc">La onda visual real de tu nota de voz o canción favorita, enmarcada y conectada con microchip NFC y QR a nuestro reproductor Play Etéreo.</p>
+                        <div class="product-meta-line">Enmarcados: $179 (10×15) · $199 (13×18) · $299 (20×25) · Digital $49</div>
+                        <div class="product-actions">
+                            <button type="button" class="btn-main whatsapp-trigger" data-product="Colección Sonora" data-product-key="Coleccion_Sonora">Personalizar cuadro</button>
+                            <a class="btn-ghost" href="https://app.etereomx.com/ordenar?producto=Coleccion_Sonora&variante=Digital">Solo Digital ($49)</a>
+                        </div>
+                        <span class="availability-note" data-availability-note="Coleccion_Sonora">Actualmente no disponible</span>
                     </div>
                 </article>
 
-                <article class="complement-card">
-                    <div class="complement-card-media">
-                        <img src="./llavero-corazon-etereo.png" alt="Corazón tipo LEGO con dos llaveros unidos de Etéreo" loading="lazy">
+                <!-- 4. COLECCIÓN ASTRONÓMICA -->
+                <article class="product-card">
+                    <div class="product-media">
+                        <img src="./mapa-clasico.png" alt="Mapa Estelar Personalizado de Etéreo" loading="lazy">
+                        <span class="product-tag">5,044 estrellas reales</span>
                     </div>
-                    <div class="complement-card-body">
-                        <span class="complement-kicker">03 · VÍNCULO · 2 PERSONAS</span>
-                        <h3>Corazón a Dos</h3>
-                        <p>Un corazón tipo LEGO que une dos llaveros, uno para cada persona. Un pequeño objeto para compartir un mismo recuerdo.</p>
-                        <div class="complement-card-prices">
-                            <span>Suelto <strong>$59 MXN</strong></span>
-                            <span>Complemento <strong>+$45 MXN</strong></span>
+                    <div class="product-body">
+                        <div class="product-top">
+                            <h3>Mapa Estelar &amp; Luna</h3>
+                            <span class="product-price">Desde $179</span>
                         </div>
-                        <a class="complement-cta-inline" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20el%20llavero%20Coraz%C3%B3n%20a%20Dos%20(%2459%20MXN)." target="_blank" rel="noopener noreferrer">Pedir Corazón a Dos <i data-lucide="message-circle" size="12"></i></a>
+                        <p class="product-desc">Calculamos astronómicamente el cielo, la fase lunar o la alineación planetaria de la fecha, hora y ciudad exacta de tu momento.</p>
+                        <div class="product-meta-line">Enmarcados: $179 (10×15) · $199 (13×18) · $299 (20×25) · Digital $49</div>
+                        <div class="product-actions">
+                            <button type="button" class="btn-main whatsapp-trigger" data-product="Colección Astronómica" data-product-key="Coleccion_Astronomica">Personalizar mapa</button>
+                            <a class="btn-ghost" href="https://app.etereomx.com/ordenar?producto=Coleccion_Astronomica&variante=Digital">Solo Digital ($49)</a>
+                        </div>
+                        <span class="availability-note" data-availability-note="Coleccion_Astronomica">Actualmente no disponible</span>
                     </div>
                 </article>
             </div>
 
-            <div class="complements-footer">
+            <!-- PET ID — FRANJA LIMPIA SIN SATURAR -->
+            <div class="pet-strip" id="mascotas">
+                <img src="./pet-id.png" alt="Placa Pet ID Inteligente Etéreo" loading="lazy">
                 <div>
-                    <span class="eyebrow">Condiciones de entrega</span>
-                    <p><strong>Pick-up en Ciberdragon:</strong> sin mínimo (desde 1 pieza). <strong>Con envío local o nacional:</strong> mínimo 2 piezas (puedes combinar estilos) o 1 pieza al sumarla a cualquier cuadro, Mixtape o Pet ID.</p>
+                    <span class="eyebrow">Seguridad para mascotas</span>
+                    <h3>Pet ID Inteligente · Desde $79 MXN</h3>
+                    <p>Placa en aluminio anodizado negro (Clásica $79 · Con perfil digital QR $149 · Resina UV $179).</p>
+                    <span class="availability-note" data-availability-note="Pet_ID_Inteligente">Actualmente no disponible</span>
                 </div>
-                <a href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20llaveros%20o%20a%C3%B1adir%20un%20complemento%20a%20mi%20pedido." target="_blank" rel="noopener noreferrer">
-                    Pedir llaveros <i data-lucide="message-circle" size="14"></i>
+                <div class="pet-strip-actions">
+                    <button type="button" class="btn-main whatsapp-trigger" data-product="Pet ID Inteligente" data-product-key="Pet_ID_Inteligente">Ordenar Pet ID</button>
+                    <a href="https://p.etereomx.com" target="_blank" rel="noopener noreferrer" class="btn-ghost">Ver perfil demo ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PRUÉBALO EN VIVO — EL GANCHO EMOCIONAL DE ETÉREO -->
+    <section class="band" id="experiencia">
+        <div class="container">
+            <div class="band-head">
+                <span class="eyebrow">Experiencias interactivas</span>
+                <h2 class="section-h2">Siente cómo cobran <em>vida</em></h2>
+                <p class="section-sub">Antes de decidir, escucha un ejemplo real de lo que pasa cuando acercas tu celular a una pieza Etéreo.</p>
+            </div>
+
+            <div class="experience-grid">
+                <div class="exp-card">
+                    <div>
+                        <span class="eyebrow">01 · Memoria Acústica</span>
+                        <h3>Escucha cómo suena un cuadro</h3>
+                        <p>Reproduce esta demo o entra a Play Etéreo para grabar tu propia voz y ver su forma de onda al instante.</p>
+                    </div>
+
+                    <div class="audio-box" id="audio-box">
+                        <div id="waveform-real"></div>
+                        <div class="play-controls">
+                            <button type="button" class="play-btn-custom" id="custom-play-btn" aria-label="Reproducir demo de audio">
+                                <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg id="icon-pause" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <div>
+                                <span class="audio-status" id="audio-status-text">"La voz de tu memoria..."</span>
+                                <span class="audio-sub">Demo real · Toca play para escuchar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <a href="https://play.etereomx.com" target="_blank" rel="noopener noreferrer" class="btn-ghost">Probar con tu propia voz en Play Etéreo ↗</a>
+                    </div>
+                </div>
+
+                <div class="exp-card">
+                    <div>
+                        <span class="eyebrow">02 · Mixtape NFC</span>
+                        <h3>Explora una Mixtape completa</h3>
+                        <p>Abre nuestro ejemplo real "Para Sofía": escucha su nota de voz en el reproductor Hi-Fi y recorre Side A y Side B.</p>
+                    </div>
+
+                    <div class="mixtape-preview-row">
+                        <img src="./cassette-etereo.png" alt="Demo Mixtape Para Sofía" loading="lazy">
+                        <div>
+                            <strong>Ejemplo real: Para Sofía (ET—MX—00127)</strong>
+                            <span>Nota de voz previa + 6 canciones en Spotify, Apple Music o YouTube.</span>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                        <a href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer" class="btn-main">Abrir demo interactiva ↗</a>
+                        <a href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20crear%20una%20Mixtape%20NFC%20(%24299%20MXN)." target="_blank" rel="noopener noreferrer" class="btn-ghost">Pedir la mía ($299)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ESPECIAL 14 DE FEBRERO — PAQUETES Y LLAVEROS -->
+    <section class="band alt" id="san-valentin">
+        <div class="container">
+            <div class="band-head">
+                <span class="eyebrow">Especial 14 de Febrero</span>
+                <h2 class="section-h2">Paquetes listos para <em>regalar</em></h2>
+                <p class="section-sub">Opciones pensadas para pareja con ahorro directo y entrega en Guadalajara o envío a todo México.</p>
+            </div>
+
+            <div class="packs-grid">
+                <article class="pack-card">
+                    <span class="eyebrow">Stock inmediato · Pareja</span>
+                    <h3>Dúo Llaveros NFC</h3>
+                    <div class="pack-price">$149 <del>$198</del> <small>AHORRAS $49</small></div>
+                    <p>Dos llaveros Cara B (cassette) o Surco (vinilo) con chip NFC para llevar su canción favorita siempre en las llaves.</p>
+                    <a class="btn-ghost" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20D%C3%BAo%20de%20Llaveros%20NFC%20(2x%24149%20MXN)%20para%20San%20Valent%C3%ADn.%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Dúo 2×$149</a>
+                </article>
+
+                <article class="pack-card featured">
+                    <span class="eyebrow">★ Más elegido</span>
+                    <h3>Mixtape NFC + Base</h3>
+                    <div class="pack-price">$299 <small>EXPERIENCIA COMPLETA</small></div>
+                    <p>Cassette físico personalizado + base minimalista + página privada con tu nota de voz antes de 6 canciones dedicadas.</p>
+                    <a class="btn-main" data-product-key="Mixtape" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20crear%20una%20Mixtape%20NFC%20(%24299%20MXN)%20para%20San%20Valent%C3%ADn.%0A%E2%80%A2%20Para%20qui%C3%A9n%20es%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Crear mi Mixtape ($299)</a>
+                </article>
+
+                <article class="pack-card">
+                    <span class="eyebrow">Combo · Ahorro</span>
+                    <h3>Cuadro 13×18 + Llavero NFC</h3>
+                    <div class="pack-price">$269 <del>$298</del> <small>AHORRAS $29</small></div>
+                    <p>Cuadro Galería 13×18 cm (Soundwave o Mapa Estelar exacto) acompañado de un llavero NFC a elegir.</p>
+                    <a class="btn-ghost" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20Combo%20Cuadro%2013x18%20%2B%20Llavero%20NFC%20(%24269%20MXN).%0A%E2%80%A2%20Cuadro%20(Sonoro%20%2F%20Mapa%20Estelar)%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Combo ($269)</a>
+                </article>
+            </div>
+
+            <div class="keychains-mini">
+                <div class="keychains-mini-list">
+                    <div><strong>Corazón a Dos</strong><span>$59</span></div>
+                    <div><strong>Surco NFC (Vinilo)</strong><span>$89</span></div>
+                    <div><strong>Cara B NFC (Cassette)</strong><span>$99</span></div>
+                </div>
+                <a class="btn-ghost" style="padding: 9px 16px; font-size: 0.8rem;" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20un%20llavero%20suelto." target="_blank" rel="noopener noreferrer">Pedir pieza suelta (pick-up GDL desde 1 pza) →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ASÍ DE FÁCIL -->
+    <section class="band" id="como-funciona">
+        <div class="container">
+            <div class="band-head">
+                <span class="eyebrow">Sin complicaciones</span>
+                <h2 class="section-h2">Así de fácil es <em>personalizarlo</em></h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <h3>Eliges y nos mandas tu historia</h3>
+                    <p>Seleccionas tu pieza y nos compartes tu canción, nota de voz o fecha exacta por formulario o WhatsApp en menos de 2 minutos.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <h3>Apruebas tu diseño digital</h3>
+                    <p>Antes de imprimir o ensamblar, te enviamos una vista previa digital para confirmar cada detalle sin compromiso.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <h3>Recoges gratis o llega a tu puerta</h3>
+                    <p>Pick-up $0 en Ciberdragon (GDL), envío local Casa Blanca (mié/sáb) o Estafeta a todo México. Digitales en menos de 24 h.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PREGUNTAS FRECUENTES -->
+    <section class="band alt" id="faq">
+        <div class="container">
+            <div class="band-head" id="estudio">
+                <span class="eyebrow">Dudas rápidas · Estudio Guadalajara</span>
+                <h2 class="section-h2">Preguntas <em>frecuentes</em></h2>
+            </div>
+
+            <div class="faq-wrap">
+                <div class="faq-item active">
+                    <button type="button" class="faq-question">¿Cómo funcionan las entregas y envíos? <i data-lucide="chevron-down" size="18" class="faq-icon"></i></button>
+                    <div class="faq-answer">
+                        <p><strong>Pick-up sin costo ($0):</strong> Ciberdragon (Ahorro 4122, Col. Benito Juárez, GDL · Lun–Sáb 10:30–20:00). <strong>Local ZMG:</strong> Paquetería Casa Blanca (mié y sáb, ref. ~$60–$85). <strong>Todo México:</strong> Estafeta 3–5 días (ref. ~$149–$189). <strong>Digitales ($49):</strong> entrega en &lt;24 horas.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question">¿El chip NFC funciona en cualquier celular? <i data-lucide="chevron-down" size="18" class="faq-icon"></i></button>
+                    <div class="faq-answer">
+                        <p>Sí, funciona en iPhone y Android con NFC activo sin descargar ninguna aplicación: solo acercas el teléfono desbloqueado. Además, los cuadros incluyen código QR como respaldo universal.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question">¿Cuánto tarda y puedo ver mi diseño antes? <i data-lucide="chevron-down" size="18" class="faq-icon"></i></button>
+                    <div class="faq-answer">
+                        <p>Siempre revisas y apruebas tu vista previa digital antes de pasar a fabricación. Los llaveros NFC tienen stock inmediato; Mixtape y cuadros se fabrican en 3 a 6 días hábiles.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question">¿Qué acabado tienen los cuadros? <i data-lucide="chevron-down" size="18" class="faq-icon"></i></button>
+                    <div class="faq-answer">
+                        <p>Imprimimos en papel fotográfico profesional (acabado Mate editorial sin reflejos o Glossy brillante) en tamaños 10×15, 13×18 y 20×25 cm, manufacturados desde Guadalajara.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CIERRE SERENO -->
+    <section class="closing-band">
+        <div class="container">
+            <span class="eyebrow">Estudio Etéreo · Guadalajara, MX</span>
+            <h2 class="section-h2" style="margin-top: 10px;"><em>"Hay momentos que merecen quedarse."</em></h2>
+            <p>¿Tienes una fecha, una voz o una canción en mente? Escríbenos y te ayudamos a elegir el formato ideal.</p>
+            <div class="closing-actions">
+                <a href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20cotizar%20un%20regalo%20personalizado." target="_blank" rel="noopener noreferrer" class="btn-main">
+                    <i data-lucide="message-circle" size="16"></i> Hablar por WhatsApp
+                </a>
+                <a href="https://instagram.com/etereomxstudio" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                    <i data-lucide="instagram" size="16"></i> @etereomxstudio
                 </a>
             </div>
-        </section>
-
-        <!-- =========================================
-             3. ARTE EN PARED — COLECCIÓN SONORA Y ASTRONÓMICA
-             ========================================= -->
-        <div class="section-divider fade-in" id="colecciones">
-            <span class="eyebrow">Colección 03 · Arte en pared</span>
-            <h2>Cuadros personalizados</h2>
-        </div>
-        <div class="catalog-intro fade-in">
-            <p>Piezas enmarcadas desde <strong>$179 MXN</strong> o archivo digital en alta resolución por <strong>$49 MXN</strong> (entrega en menos de 24 h, listo para imprimir).</p>
-        </div>
-
-        <div style="max-width: 440px; margin: 0 auto 40px;" class="fade-in">
-            <div class="price-table" style="margin-top: 0;">
-                <div class="price-row"><span class="fmt">Íntima<small>Enmarcado 10×15 cm</small></span><span class="val">$179 MXN</span></div>
-                <div class="price-row recommended"><span class="fmt">Galería <span class="badge-popular">Ideal regalo</span><small>Enmarcado 13×18 cm</small></span><span class="val">$199 MXN</span></div>
-                <div class="price-row"><span class="fmt">Studio<small>Enmarcado 20×25 cm</small></span><span class="val">$299 MXN</span></div>
-                <div class="price-row digital"><span class="fmt">Digital HD<small>Archivo imprimible + QR · entrega &lt;24h (sin marco)</small></span><span class="val">$49 MXN</span></div>
-            </div>
-            <p style="text-align: center; font-size: 0.75rem; opacity: 0.65; margin-top: 10px;">Aplica para Colección Sonora (NFC + QR) y Colección Astronómica · Pick-up $0 en GDL</p>
-        </div>
-
-        <div class="scarcity-ribbon fade-in"><i data-lucide="calendar-clock" size="13"></i> Cupo de manufactura: 8 piezas por semana · Entrega en 5–7 días</div>
-
-        <!-- COLECCIÓN SONORA -->
-        <div class="collection-grid fade-in">
-            <div class="img-container">
-                <div class="img-square">
-                    <img src="./onda-sonora.png" alt="Cuadro de Onda Sonora" loading="lazy">
-                    <div class="img-develop-veil"></div>
-                    <span class="cam-stamp mono">GDL·MX 08.26</span>
-                </div>
-            </div>
-            <div class="text-container">
-                <span class="eyebrow">Colección Sonora</span>
-                <h3>La voz, en tinta</h3>
-                <p>Transformamos tu nota de voz o canción favorita en una onda visual única. Pero la magia reside en lo invisible: <strong>cada pieza oculta un microchip NFC y un código QR.</strong></p>
-                <p style="font-size: 0.92rem; opacity: 0.85; margin-top: -5px; margin-bottom: 25px;">Acerca tu celular al marco y el recuerdo cobrará vida al instante en <em>Play Etéreo</em>, nuestro reproductor digital exclusivo.</p>
-
-                <!-- DEMO INTERACTIVA -->
-                <div class="audio-player-wrapper" style="border-top: 2px solid var(--accent); background: linear-gradient(180deg, var(--light-leak-1) 0%, transparent 100%);">
-                    <div class="audio-header" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px;">
-                        <div>
-                            <span class="mono" style="font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 6px;">
-                                <i data-lucide="smartphone-nfc" size="14"></i> Simula el escaneo
-                            </span>
-                        </div>
-                        <a href="https://play.etereomx.com" target="_blank" rel="noopener noreferrer" class="mono" style="font-size: 0.65rem; color: var(--text-color); text-decoration: underline; text-underline-offset: 4px; transition: 0.3s;" onmouseover="this.style.color='var(--title-color)'" onmouseout="this.style.color='var(--text-color)'">
-                            Probar Play Etéreo ↗
-                        </a>
-                    </div>
-
-                    <div class="waveform-wrapper">
-                        <div id="waveform-real"></div>
-                    </div>
-
-                    <div class="play-controls">
-                        <button class="play-btn-custom" id="custom-play-btn" style="box-shadow: 0 4px 15px rgba(221, 142, 92, 0.2);">
-                            <svg class="icon-play" id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            <svg class="icon-pause" id="icon-pause" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                        </button>
-                        <div style="display: flex; flex-direction: column;">
-                            <span class="audio-status" id="audio-status-text">"La voz de tu memoria..."</span>
-                            <span class="mono" style="font-size: 0.65rem; opacity: 0.5; margin-top: 3px;">Demo de reproducción real</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="price-line">Digital (entrega &lt;24h): <strong>$49</strong> · Enmarcados: <strong>$179</strong> · <strong>$199</strong> · <strong>$299 MXN</strong></div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top: 14px;">
-                    <button type="button" class="price-badge whatsapp-trigger" data-product="Colección Sonora" data-product-key="Coleccion_Sonora" style="margin-top: 0;">Personalizar Cuadro Sonoro</button>
-                    <a class="digital-direct-link" href="https://app.etereomx.com/ordenar?producto=Coleccion_Sonora&variante=Digital">Solo Digital ($49) →</a>
-                </div>
-                <div class="trust-line">✓ Revisas y apruebas tu diseño digital antes de fabricar · Pick-up sin costo en GDL</div>
-                <span class="availability-note" data-availability-note="Coleccion_Sonora">Actualmente no disponible</span>
-            </div>
-        </div>
-
-        <!-- COLECCIÓN ASTRONÓMICA -->
-        <div class="collection-grid fade-in">
-            <div class="carousel-wrapper">
-                <div class="carousel">
-                    <div class="carousel-slide">
-                        <div class="img-container">
-                            <div class="img-square">
-                                <img src="./mapa-clasico.png" alt="Mapa Estelar Minimalista" loading="lazy">
-                                <div class="img-develop-veil"></div>
-                                <span class="cam-stamp mono">GDL·MX 08.26</span>
-                            </div>
-                        </div>
-                        <div class="slide-caption">Fig. 02 — Diseño en cúpula</div>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="img-container">
-                            <div class="img-square">
-                                <img src="./fase-lunar.png" alt="Fases Lunares" loading="lazy">
-                                <div class="img-develop-veil"></div>
-                                <span class="cam-stamp mono">GDL·MX 08.26</span>
-                            </div>
-                        </div>
-                        <div class="slide-caption">Fig. 03 — Fases lunares</div>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="img-container">
-                            <div class="img-square">
-                                <img src="./alineacion-planetaria.png" alt="Alineación Planetaria" loading="lazy">
-                                <div class="img-develop-veil"></div>
-                                <span class="cam-stamp mono">GDL·MX 08.26</span>
-                            </div>
-                        </div>
-                        <div class="slide-caption">Fig. 04 — Alineación planetaria</div>
-                    </div>
-                </div>
-                <div class="swipe-indicator"><i data-lucide="move-horizontal" size="14"></i> Desliza para ver variantes</div>
-            </div>
-            <div class="text-container">
-                <span class="eyebrow">Colección Astronómica</span>
-                <h3>El cielo, esa noche</h3>
-                <p>Calculamos con exactitud matemática la posición de los cuerpos celestes en el instante exacto en que tu vida cambió para siempre.</p>
-                <div class="price-line">Enmarcados: <strong>$179</strong> · <strong>$199</strong> · <strong>$299 MXN</strong> · Solo Digital (&lt;24h): <strong>$49</strong></div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top: 14px;">
-                    <button type="button" class="price-badge whatsapp-trigger" data-product="Colección Astronómica" data-product-key="Coleccion_Astronomica" style="margin-top: 0;">Personalizar Mapa Estelar</button>
-                    <a class="digital-direct-link" href="https://app.etereomx.com/ordenar?producto=Coleccion_Astronomica&variante=Digital">Solo Digital ($49) →</a>
-                </div>
-                <div class="trust-line">✓ Revisas y apruebas tu diseño digital antes de fabricar · Pick-up sin costo en GDL</div>
-                <span class="availability-note" data-availability-note="Coleccion_Astronomica">Actualmente no disponible</span>
-            </div>
-        </div>
-
-        <!-- COLECCIÓN TERRENAL — OCULTA TEMPORALMENTE -->
-        <template id="coleccion-terrenal-futura" data-product-key="Coleccion_Terrenal"></template>
-
-        <!-- =========================================
-             3. MASCOTAS (PET ID) — LÍNEA DE SEGURIDAD
-             ========================================= -->
-        <div class="section-divider fade-in" id="mascotas">
-            <span class="eyebrow">Colección 03 · Seguridad</span>
-            <h2>Mascotas</h2>
-        </div>
-
-        <div class="collection-grid fade-in">
-            <div class="img-container">
-                <div class="img-square">
-                    <img src="./pet-id.png" alt="Pet ID Inteligente" loading="lazy">
-                    <div class="img-develop-veil"></div>
-                    <span class="cam-stamp mono">GDL·MX 08.26</span>
-                </div>
-            </div>
-            <div class="text-container">
-                <span class="eyebrow">Smart Tag</span>
-                <h3>Pet ID Inteligente</h3>
-                <p>La seguridad de tu mejor amigo, rediseñada. Exclusiva placa de aluminio anodizado negro (formato hueso), disponible en tres niveles de manufactura para acompañar cada uno de sus pasos.</p>
-                
-                <div class="price-table" style="margin-top: 15px; margin-bottom: 25px;">
-                    <div class="price-row">
-                        <span class="fmt">Origen Clásica<small>Grabado de nombre y datos a 2 caras</small></span>
-                        <span class="val">$79 MXN</span>
-                    </div>
-                    <div class="price-row recommended">
-                        <span class="fmt">Conexión Digital <span class="badge-popular">★ Más elegida</span><small>Placa física + Perfil digital escaneable (QR)</small></span>
-                        <span class="val">$149 MXN</span>
-                    </div>
-                    <div class="price-row">
-                        <span class="fmt">Legado Protegida<small>Conexión Digital + Resina UV en ambas caras</small></span>
-                        <span class="val">$179 MXN</span>
-                    </div>
-                </div>
-
-                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top: 2px;">
-                    <button type="button" class="price-badge whatsapp-trigger" data-product="Pet ID Inteligente" data-product-key="Pet_ID_Inteligente">Ordenar Pet ID · Desde $79</button>
-                    <span class="availability-note" data-availability-note="Pet_ID_Inteligente">Actualmente no disponible</span>
-                    <a href="https://p.etereomx.com" class="petid-link" aria-label="Ver PET ID en p.etereomx.com" target="_blank" rel="noopener noreferrer">Ver demo digital <i data-lucide="arrow-up-right" size="13"></i></a>
-                </div>
-                <div class="scarcity-note" style="margin-top: 15px;"><i data-lucide="calendar-clock" size="13"></i> Manufactura 3–5 días · Pick-up sin costo en Ciberdragon</div>
-            </div>
-        </div>
-
-        <!-- HUELLA Y VÍNCULOS/SONTER — PAUSADOS TEMPORALMENTE PARA ENFOCAR CONVERSIÓN
-        <div class="pet-future-note fade-in">
-            <span class="eyebrow">En desarrollo</span>
-            <strong>Huella</strong>
-            <span>Objetos 3D para conservar recuerdos de tu mascota · próximamente.</span>
-        </div>
-
-        <div class="section-divider fade-in" id="vinculos">
-            <span class="eyebrow">Colección 03</span>
-            <h2>Vínculos</h2>
-        </div>
-        <div class="future-section fade-in">
-            <div class="future-grid">
-                <article class="future-card">
-                    <span class="eyebrow">Joyería · En desarrollo</span>
-                    <h3>Sonter</h3>
-                    <p>Una futura línea de joyería inspirada en la forma de una historia sonora, llevada del papel al cuerpo.</p>
-                    <div class="future-label">En desarrollo</div>
-                </article>
-            </div>
-        </div>
-        -->
-
-    </section>
-
-    <!-- EL ESTUDIO, CALIDAD Y FILOSOFÍA (BLOQUE CONSOLIDADO) -->
-    <section class="materials-section fade-in" id="estudio" style="padding: 64px 20px 56px; border-top: 1px solid var(--card-border);">
-        <div class="materials-head" style="max-width: 680px; margin-bottom: 44px;">
-            <span class="eyebrow">El estudio · Guadalajara, México</span>
-            <h2 class="section-title">Diseño, ingeniería y manufactura para conservar lo que importa</h2>
-            <p>ETÉREO es un estudio independiente en Guadalajara donde la tecnología trabaja en silencio detrás de cada objeto físico. No vendemos en serie: apruebas tu diseño digital antes de fabricar.</p>
-        </div>
-        <div class="pilares-grid">
-            <div class="pilar-card">
-                <span class="timestamp">01 — ACABADOS</span>
-                <h3>Papel Fotográfico Glossy o Mate</h3>
-                <p>Impresión nítida en alta resolución con acabado brillante de alto contraste o mate editorial sin reflejos.</p>
-            </div>
-            <div class="pilar-card">
-                <span class="timestamp">02 — TECNOLOGÍA INVISIBLE</span>
-                <h3>Chip NFC + Respaldo QR</h3>
-                <p>Compatible con iPhone y Android sin instalar apps. Solo acerca tu celular para revivir tu voz, canción o perfil.</p>
-            </div>
-            <div class="pilar-card">
-                <span class="timestamp">03 — SIN RIESGO</span>
-                <h3>Vista previa antes de fabricar</h3>
-                <p>Revisas y autorizas textos, canciones o mapa estelar exacto antes de imprimir o ensamblar tu pieza.</p>
-            </div>
-        </div>
-        <div class="about-meta" style="text-align: center; margin-top: 38px;">"Hay momentos que merecen quedarse." — Estudio Etéreo · GDL·MX</div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq-section fade-in" style="margin-top: 70px;">
-        <h2 class="section-title" style="margin-bottom: 40px;">Preguntas frecuentes</h2>
-        <div class="faq-container">
-            <div class="faq-item">
-                <button type="button" class="faq-question">Entregas en GDL y envíos a todo México <i data-lucide="chevron-down" size="20" class="faq-icon"></i></button>
-                <div class="faq-answer">
-                    <p><strong>Pick-up sin costo ($0 MXN):</strong> punto aliado Ciberdragon (Ahorro 4122, Col. Benito Juárez, GDL · lunes a sábado, 10:30 a.m. – 8:00 p.m.).</p>
-                    <p style="margin-top:8px;"><strong>Envío local en ZMG:</strong> vía Paquetería Casa Blanca (miércoles y sábados).</p>
-                    <p style="margin-top:8px;"><strong>Envío nacional (todo México):</strong> vía Estafeta (3–5 días hábiles; cotización exacta con tu código postal antes de confirmar).</p>
-                    <p style="margin-top:8px;"><strong>Versiones digitales ($49 MXN):</strong> entrega por WhatsApp o correo en menos de 24 horas.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button type="button" class="faq-question">Lectura del chip NFC y compatibilidad <i data-lucide="chevron-down" size="20" class="faq-icon"></i></button>
-                <div class="faq-answer"><p>Funciona en iPhone y Android con NFC activo sin instalar aplicaciones: solo acerca tu teléfono desbloqueado a la pieza. Además, todos los cuadros incluyen código QR como respaldo universal.</p></div>
-            </div>
-            <div class="faq-item">
-                <button type="button" class="faq-question">Autorización de diseño y tiempos <i data-lucide="chevron-down" size="20" class="faq-icon"></i></button>
-                <div class="faq-answer"><p>La exactitud es nuestro pilar. Antes de fabricar tu pieza, te enviamos una vista previa digital para autorización final. Llaveros NFC tienen stock inmediato; Mixtape y cuadros tardan de 3 a 6 días hábiles.</p></div>
-            </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="fade-in">
-        <span class="eyebrow">Fin del rollo</span>
-        <h3 class="romantic-text" style="font-size: clamp(2rem, 6vw, 3.5rem); margin: 10px 0; text-transform: none;">Enmarca tu historia</h3>
-
-        <div class="btn-group">
-            <a href="https://wa.me/523332227033?text=Hola%20Etéreo." class="cta-btn primary">
-                <i data-lucide="message-circle" size="16"></i> Contacto directo
-            </a>
-            <a href="https://instagram.com/etereomxstudio" class="cta-btn secondary" target="_blank" rel="noopener noreferrer" id="ig-btn">
-                <i data-lucide="instagram" size="16"></i> Instagram · @etereomxstudio
-            </a>
-        </div>
-
-        <div class="delivery-info fade-in">
-            <div class="delivery-item">
-                <i data-lucide="map-pin" size="22" style="margin-bottom: 10px;"></i>
-                <h4>PICK-UP GRATUITO ($0)</h4>
-                <p>Recoge en <strong>Ciberdragon</strong> (GDL)<br>
-                <a href="https://www.google.com/maps/search/?api=1&query=Ahorro+4122,+Col.+Benito+Juarez,+Guadalajara" target="_blank" rel="noopener noreferrer">Ver ubicación</a></p>
+    <footer>
+        <div class="container footer-row">
+            <span>© 2026 Estudio Etéreo · Guadalajara, México</span>
+            <div class="footer-links">
+                <a href="https://www.google.com/maps/search/?api=1&query=Ahorro+4122,+Col.+Benito+Juarez,+Guadalajara" target="_blank" rel="noopener noreferrer">Pick-up Ciberdragon</a>
+                <a href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer">Mixtape</a>
+                <a href="https://play.etereomx.com" target="_blank" rel="noopener noreferrer">Play Etéreo</a>
+                <button type="button" onclick="openModal('modal-privacidad')">Privacidad</button>
+                <button type="button" onclick="openModal('modal-terminos')">Términos</button>
             </div>
-            <div class="delivery-item">
-                <i data-lucide="package" size="22" style="margin-bottom: 10px;"></i>
-                <h4>ENVÍOS LOCALES Y NACIONALES</h4>
-                <p>ZMG: Casa Blanca (mié/sáb).<br>Todo México: Estafeta (3–5 días).</p>
-            </div>
-        </div>
-
-        <div class="micro-footer">
-            <p>© 2026 Estudio Etéreo. Derechos reservados.</p>
-            <div class="legal-links">
-                <button type="button" onclick="openModal('modal-privacidad')">Aviso de Privacidad</button>
-                <button type="button" onclick="openModal('modal-terminos')">Términos y Condiciones</button>
-            </div>
-            <p style="margin-top: 6px;">Manufacturado en Guadalajara, México.</p>
         </div>
     </footer>
 
-    <!-- VENTANAS MODALES -->
+    <a class="wa-float" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20informaci%C3%B3n%20sobre%20sus%20regalos." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+        <i data-lucide="message-circle" size="24"></i>
+    </a>
+
+    <!-- MODALES LEGALES -->
     <div class="modal-overlay" id="modal-privacidad">
         <div class="modal-content">
-            <button type="button" class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-privacidad')"><i data-lucide="x" size="24"></i></button>
+            <button type="button" class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-privacidad')"><i data-lucide="x" size="22"></i></button>
             <h3>Aviso de Privacidad</h3>
             <p>En <strong>Estudio Etéreo</strong>, valoramos y protegemos tu privacidad. Los datos personales, audios y ubicaciones que compartes son exclusivos para la manufactura de tus piezas.</p>
             <p>No almacenamos tus archivos en bases de datos públicas ni comercializamos tu información.</p>
@@ -1428,298 +1261,145 @@
 
     <div class="modal-overlay" id="modal-terminos">
         <div class="modal-content">
-            <button type="button" class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-terminos')"><i data-lucide="x" size="24"></i></button>
+            <button type="button" class="modal-close" aria-label="Cerrar" onclick="closeModal('modal-terminos')"><i data-lucide="x" size="22"></i></button>
             <h3>Términos y Condiciones</h3>
-            <p>El proceso de manufactura comienza únicamente tras recibir el anticipo acordado. Se otorgará una revisión digital para autorización final.</p>
+            <p>El proceso de manufactura comienza únicamente tras recibir el anticipo acordado y tu autorización digital final.</p>
             <p>Al ser piezas 100% personalizadas, no existen devoluciones tras la autorización y manufactura.</p>
         </div>
     </div>
 
     <script>
-        // Ciclo de carga idéntico a tu versión original funcional, pero a 500ms en lugar de 1200ms
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const p = document.getElementById('preloader');
-                if (p) p.classList.add('preloader-hidden');
-            }, 150);
-        });
+        try { lucide.createIcons(); } catch (e) {}
 
-        try { lucide.createIcons(); } catch(e) { console.warn('Lucide no cargó:', e); }
-        window.addEventListener('load', () => { try { initParticles(); } catch(e) { console.warn('Particles no cargó:', e); } });
-
-        function initParticles() {
-            if (typeof particlesJS !== 'undefined') {
-                particlesJS('particles-js', {
-                    "particles": { "number": { "value": 26, "density": { "enable": true, "value_area": 800 } }, "color": { "value": "#EDE6D6" }, "shape": { "type": "circle" }, "opacity": { "value": 0.25, "random": true }, "size": { "value": 2, "random": true }, "line_linked": { "enable": false }, "move": { "enable": true, "speed": 0.3, "direction": "top", "random": true, "out_mode": "out" } },
-                    "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": false }, "onclick": { "enable": false }, "resize": true } },
-                    "retina_detect": true
-                });
-            }
-        }
-
-        let lastScroll = 0; const navbar = document.getElementById('navbar'), progress = document.getElementById('scroll-progress'), stickyCta = document.getElementById('sticky-cta');
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            progress.style.width = (currentScroll / height) * 100 + "%";
-            if (currentScroll > lastScroll && currentScroll > 100) navbar.classList.add('nav-hidden');
-            else navbar.classList.remove('nav-hidden');
-            if (stickyCta) stickyCta.classList.toggle('visible', currentScroll > 420);
-            lastScroll = currentScroll;
-        });
-
-        document.querySelectorAll('.complement-toggle').forEach(button => {
-            button.addEventListener('click', () => {
-                const item = button.closest('.complement-item');
-                const isActive = item.classList.contains('active');
-
-                document.querySelectorAll('.complement-item').forEach(otherItem => {
-                    otherItem.classList.remove('active');
-                    const otherButton = otherItem.querySelector('.complement-toggle');
-                    if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
-                });
-
-                if (!isActive) {
-                    item.classList.add('active');
-                    button.setAttribute('aria-expanded', 'true');
-                }
-            });
-        });
-
-        document.querySelectorAll('.faq-question').forEach(button => {
-            button.addEventListener('click', () => {
-                const item = button.parentElement;
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
                 const isActive = item.classList.contains('active');
                 document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
                 if (!isActive) item.classList.add('active');
             });
         });
 
-        function openModal(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = 'auto'; }
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
-                if (e.target === overlay) { overlay.classList.remove('active'); document.body.style.overflow = 'auto'; }
+        // Modales legales
+        function openModal(id) { document.getElementById(id)?.classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeModal(id) { document.getElementById(id)?.classList.remove('active'); document.body.style.overflow = 'auto'; }
+        document.querySelectorAll('.modal-overlay').forEach(ov => {
+            ov.addEventListener('click', e => {
+                if (e.target === ov) { ov.classList.remove('active'); document.body.style.overflow = 'auto'; }
             });
         });
 
-        function trackContact(productName) {
-            try { if (typeof fbq === 'function') fbq('track', 'Contact', { content_name: productName || 'WhatsApp' }); } catch(e) {}
-            try { if (typeof gtag === 'function') gtag('event', 'contact_whatsapp', { product: productName || 'general' }); } catch(e) {}
-        }
-
-        document.querySelectorAll('.whatsapp-trigger').forEach(button => {
-            button.addEventListener('click', function() {
+        // Enrutamiento hacia /ordenar
+        document.querySelectorAll('.whatsapp-trigger').forEach(btn => {
+            btn.addEventListener('click', function () {
                 if (this.getAttribute('aria-disabled') === 'true') return;
                 const productName = this.getAttribute('data-product');
-                trackContact(productName);
                 window.location.href = `https://app.etereomx.com/ordenar?producto=${encodeURIComponent(productName)}`;
             });
         });
 
-        document.querySelectorAll('.mixtape-link, .mixtape-whatsapp').forEach(link => {
-            link.addEventListener('click', event => {
-                if (link.getAttribute('aria-disabled') === 'true') {
-                    event.preventDefault();
-                    return;
-                }
-                trackContact('Mixtape');
-            });
-        });
-
-        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
-            link.addEventListener('click', () => trackContact('link_directo'));
-        });
-
-        /* =========================================
-           CATÁLOGO PÚBLICO — DISPONIBILIDAD DESDE SUPABASE
-           ========================================= */
+        // Sincronización de disponibilidad pública desde Supabase
         const PUBLIC_CATALOG_URL = 'https://azihozkxamqthvgqfdba.supabase.co/rest/v1/catalog_products';
         const PUBLIC_CATALOG_KEY = 'sb_publishable_0OBtYGvR-o7oqIUBd-FJKg_XWCRVV_h';
 
         async function syncCatalogAvailability() {
             const controls = Array.from(document.querySelectorAll('[data-product-key]'));
             if (!controls.length) return;
-
             try {
-                const response = await fetch(`${PUBLIC_CATALOG_URL}?select=product_key,available`, {
-                    headers: {
-                        apikey: PUBLIC_CATALOG_KEY
-                    },
+                const res = await fetch(`${PUBLIC_CATALOG_URL}?select=product_key,available`, {
+                    headers: { apikey: PUBLIC_CATALOG_KEY },
                     cache: 'no-store'
                 });
-
-                if (!response.ok) {
-                    throw new Error(`CATALOG_HTTP_${response.status}`);
-                }
-
-                const rows = await response.json();
-                const availability = Object.fromEntries(
-                    rows.map(row => [row.product_key, Boolean(row.available)])
-                );
-
-                controls.forEach(control => {
-                    const key = control.dataset.productKey;
-                    if (!(key in availability)) return;
-
-                    const available = availability[key];
-                    const note = document.querySelector(`[data-availability-note="${key}"]`);
-
-                    control.classList.toggle('is-unavailable', !available);
-                    control.setAttribute('aria-disabled', String(!available));
-
-                    if (control.tagName === 'BUTTON') {
-                        control.disabled = !available;
-                    }
-
+                if (!res.ok) return;
+                const rows = await res.json();
+                const map = Object.fromEntries(rows.map(r => [r.product_key, Boolean(r.available)]));
+                controls.forEach(el => {
+                    const key = el.dataset.productKey;
+                    if (!(key in map)) return;
+                    const available = map[key];
+                    el.classList.toggle('is-unavailable', !available);
+                    el.setAttribute('aria-disabled', String(!available));
+                    if (el.tagName === 'BUTTON') el.disabled = !available;
                     if (!available) {
-                        if (control.classList.contains('mixtape-link')) {
-                            control.textContent = 'No disponible';
-                        } else if (control.classList.contains('whatsapp-trigger')) {
-                            control.textContent = 'No disponible';
-                        } else if (control.classList.contains('mixtape-whatsapp')) {
-                            control.textContent = 'Mixtape no disponible';
-                        }
-
+                        const note = document.querySelector(`[data-availability-note="${key}"]`);
                         if (note) note.classList.add('visible');
                     }
                 });
-            } catch (error) {
-                console.warn('No se pudo sincronizar la disponibilidad pública:', error);
-            }
+            } catch (e) {}
         }
-
         syncCatalogAvailability();
 
-        /* =========================================
-           REPRODUCTOR WAVESURFER
-           ========================================= */
-        const isDarkInitial = document.documentElement.getAttribute('data-theme') === 'dark';
+        // Reproductor WaveSurfer demo
         let wavesurfer = null;
-
         try {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
             wavesurfer = WaveSurfer.create({
                 container: '#waveform-real',
-                waveColor: isDarkInitial ? 'rgba(237, 230, 214, 0.2)' : 'rgba(27, 25, 18, 0.2)',
-                progressColor: isDarkInitial ? '#DD8E5C' : '#C97440',
-                barWidth: 3, barGap: 2, height: 50,
+                waveColor: isDark ? 'rgba(242, 236, 224, 0.22)' : 'rgba(27, 24, 20, 0.18)',
+                progressColor: isDark ? '#E29460' : '#C8733E',
+                barWidth: 3, barGap: 2, height: 48,
                 url: './demo.mp3'
             });
-
-            const customPlayBtn = document.getElementById('custom-play-btn');
+            const playBtn = document.getElementById('custom-play-btn');
             const iconPlay = document.getElementById('icon-play');
             const iconPause = document.getElementById('icon-pause');
-            const audioStatusText = document.getElementById('audio-status-text');
+            const statusText = document.getElementById('audio-status-text');
+            const audioBox = document.getElementById('audio-box');
 
-            customPlayBtn.addEventListener('click', () => { wavesurfer.playPause(); });
-
-            const audioBox = document.querySelector('.audio-player-wrapper');
+            playBtn?.addEventListener('click', () => wavesurfer.playPause());
             wavesurfer.on('play', () => {
                 audioBox?.classList.add('is-playing');
-                iconPlay.style.display = "none";
-                iconPause.style.display = "block";
-                audioStatusText.innerHTML = '"Reproduciendo memoria..."';
-                audioStatusText.style.color = "var(--title-color)";
+                iconPlay.style.display = 'none';
+                iconPause.style.display = 'block';
+                statusText.textContent = '"Reproduciendo memoria..."';
             });
-
             wavesurfer.on('pause', () => {
                 audioBox?.classList.remove('is-playing');
-                iconPlay.style.display = "block";
-                iconPause.style.display = "none";
-                audioStatusText.innerHTML = '"Memoria en pausa."';
-                audioStatusText.style.color = "var(--text-color)";
+                iconPlay.style.display = 'block';
+                iconPause.style.display = 'none';
+                statusText.textContent = '"Memoria en pausa."';
             });
-
             wavesurfer.on('finish', () => {
                 audioBox?.classList.remove('is-playing');
-                iconPlay.style.display = "block";
-                iconPause.style.display = "none";
-                audioStatusText.innerHTML = '"Memoria finalizada."';
-                audioStatusText.style.color = "var(--text-color)";
+                iconPlay.style.display = 'block';
+                iconPause.style.display = 'none';
+                statusText.textContent = '"Memoria finalizada."';
             });
+        } catch (e) {}
 
-            wavesurfer.on('error', (err) => { console.warn('WaveSurfer no pudo cargar el audio:', err); });
-        } catch(e) {
-            console.warn('WaveSurfer no cargó:', e);
-        }
-
-        /* =========================================
-           NAVEGACIÓN MÓVIL
-           ========================================= */
+        // Menú móvil
         const navMenuBtn = document.getElementById('nav-menu-btn');
         const mobileNavPanel = document.getElementById('mobile-nav-panel');
-        document.querySelectorAll('.mobile-nav-panel a').forEach(link => {
-            link.addEventListener('click', () => {
+        document.querySelectorAll('.mobile-nav-panel a').forEach(a => {
+            a.addEventListener('click', () => {
                 mobileNavPanel.classList.remove('active');
                 navMenuBtn.setAttribute('aria-expanded', 'false');
-                navMenuBtn.innerHTML = '<i data-lucide="menu" size="16"></i>';
-                try { lucide.createIcons(); } catch(e) {}
             });
         });
-        if (navMenuBtn) {
-            navMenuBtn.addEventListener('click', () => {
-                const isOpen = mobileNavPanel.classList.toggle('active');
-                navMenuBtn.setAttribute('aria-expanded', String(isOpen));
-                navMenuBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
-                navMenuBtn.innerHTML = isOpen ? '<i data-lucide="x" size="16"></i>' : '<i data-lucide="menu" size="16"></i>';
-                try { lucide.createIcons(); } catch(e) {}
-            });
-        }
+        navMenuBtn?.addEventListener('click', () => {
+            const open = mobileNavPanel.classList.toggle('active');
+            navMenuBtn.setAttribute('aria-expanded', String(open));
+        });
 
-        /* =========================================
-           TOGGLE ALBA / OCASO
-           ========================================= */
+        // Toggle Modo Alba / Ocaso
         const themeBtn = document.getElementById('theme-btn');
-        const htmlElement = document.documentElement;
-        const themeIcon = document.getElementById('theme-icon');
-        const themeText = document.getElementById('theme-text');
 
-        themeBtn.addEventListener('click', () => {
-            const isLight = htmlElement.getAttribute('data-theme') === 'light';
-            htmlElement.setAttribute('data-theme', isLight ? 'dark' : 'light');
-
-            if(isLight) {
-                themeIcon.setAttribute('data-lucide', 'sun');
-                themeText.textContent = 'Modo Alba';
-            } else {
-                themeIcon.setAttribute('data-lucide', 'moon');
-                themeText.textContent = 'Modo Ocaso';
-            }
-            try { lucide.createIcons(); } catch(e) { console.warn('Lucide no cargó:', e); }
-
-            const newIsDark = !isLight;
+        themeBtn?.addEventListener('click', () => {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const nextTheme = isLight ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            themeBtn.innerHTML = isLight
+                ? '<i data-lucide="sun" size="14"></i><span>Alba</span>'
+                : '<i data-lucide="moon" size="14"></i><span>Ocaso</span>';
+            try { lucide.createIcons(); } catch (e) {}
             if (wavesurfer) {
-                try {
-                    wavesurfer.setOptions({
-                        waveColor: newIsDark ? 'rgba(237, 230, 214, 0.2)' : 'rgba(27, 25, 18, 0.2)',
-                        progressColor: newIsDark ? '#DD8E5C' : '#C97440'
-                    });
-                } catch(e) { console.warn('WaveSurfer no actualizó el color:', e); }
+                wavesurfer.setOptions({
+                    waveColor: nextTheme === 'light' ? 'rgba(27, 24, 20, 0.18)' : 'rgba(242, 236, 224, 0.22)',
+                    progressColor: nextTheme === 'light' ? '#C8733E' : '#E29460'
+                });
             }
         });
-
-        const obs = new IntersectionObserver((es) => { es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-in').forEach(f => obs.observe(f));
-
-        const developObs = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('developed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.35 });
-        document.querySelectorAll('.img-square').forEach(img => developObs.observe(img));
-
-        document.querySelectorAll('.hero-card, .valentine-card, .complement-card').forEach(card => {
-            card.addEventListener('pointermove', e => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-                card.style.setProperty('--my', `${e.clientY - r.top}px`);
-            });
-        });
-
-        setTimeout(() => { try { lucide.createIcons(); } catch(e) {} }, 2000);
     </script>
 </body>
 </html>
