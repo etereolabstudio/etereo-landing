@@ -407,9 +407,112 @@
            ========================================= */
         .catalog-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
         }
+        .variant-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .variant-tab {
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: transparent;
+            color: var(--text);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+        .variant-tab.active, .variant-tab:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--title);
+        }
+        .keychain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+        .keychain-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .keychain-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+        }
+        .keychain-media {
+            aspect-ratio: 4 / 3;
+            background: #0E0C12;
+            overflow: hidden;
+            position: relative;
+        }
+        .keychain-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s ease;
+        }
+        .keychain-card:hover .keychain-media img { transform: scale(1.04); }
+        .keychain-body {
+            padding: 20px 20px 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .keychain-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 1.3rem;
+            color: var(--title);
+        }
+        .keychain-body p { font-size: 0.88rem; margin-top: 8px; flex: 1; }
+        .keychain-prices {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+        }
+        .keychain-prices strong { color: var(--title); }
+        .keychain-body .btn-ghost { width: 100%; margin-top: 14px; padding: 10px 14px; font-size: 0.8rem; }
+
+        .promo-duo-strip {
+            margin-bottom: 28px;
+            padding: 22px 26px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .promo-duo-strip h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 1.35rem;
+            color: var(--title);
+            margin-top: 4px;
+        }
+        .promo-duo-strip p { font-size: 0.88rem; margin-top: 4px; max-width: 560px; }
+        .promo-duo-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .promo-duo-actions .btn-main, .promo-duo-actions .btn-ghost { padding: 11px 18px; font-size: 0.82rem; }
         .product-card {
             display: flex;
             flex-direction: column;
@@ -847,7 +950,7 @@
             .hero-lead { margin-left: auto; margin-right: auto; }
             .hero-cta-row { justify-content: center; }
             .hero-trust-card { margin-left: auto; margin-right: auto; justify-content: center; }
-            .catalog-grid, .experience-grid, .packs-grid, .steps-grid { grid-template-columns: 1fr; }
+            .catalog-grid, .experience-grid, .packs-grid, .steps-grid, .keychain-grid { grid-template-columns: 1fr; }
             .pet-strip { grid-template-columns: 72px 1fr; }
             .pet-strip img { width: 72px; height: 72px; }
             .pet-strip-actions { grid-column: 1 / -1; }
@@ -871,9 +974,9 @@
             <a class="nav-brand" href="#inicio">ETÉREO</a>
 
             <div class="nav-links" aria-label="Navegación principal">
-                <a href="#colecciones">Productos</a>
+                <a href="#colecciones">Colecciones</a>
+                <a href="#complementos">Llaveros</a>
                 <a href="#experiencia">Escuchar demo</a>
-                <a href="#san-valentin">Paquetes 14 Feb</a>
                 <a href="#como-funciona">Cómo funciona</a>
                 <a href="#faq">Preguntas</a>
             </div>
@@ -892,9 +995,9 @@
     </nav>
 
     <div class="mobile-nav-panel" id="mobile-nav-panel">
-        <a href="#colecciones">Productos</a>
+        <a href="#colecciones">Colecciones</a>
+        <a href="#complementos">Llaveros NFC</a>
         <a href="#experiencia">Escuchar demo</a>
-        <a href="#san-valentin">Paquetes 14 de Febrero</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#faq">Preguntas frecuentes</a>
     </div>
@@ -933,13 +1036,13 @@
         </div>
     </header>
 
-    <!-- 2. CATÁLOGO PRINCIPAL — CADA PRODUCTO UNA SOLA VEZ -->
+    <!-- 2. CATÁLOGO PRINCIPAL — 3 LÍNEAS PROTAGONISTAS + PET ID (CERO DUPLICACIÓN) -->
     <section class="band alt" id="colecciones">
         <div class="container">
             <div class="band-head">
-                <span class="eyebrow">Catálogo Etéreo</span>
+                <span class="eyebrow">Piezas principales</span>
                 <h2 class="section-h2">Elige la forma de tu <em>recuerdo</em></h2>
-                <p class="section-sub">Cuatro formatos pensados para regalar sin complicaciones. Todos incluyen revisión previa antes de fabricar.</p>
+                <p class="section-sub">Cada pieza se diseña a medida desde Guadalajara e incluye vista previa digital antes de fabricar.</p>
             </div>
 
             <div class="catalog-grid">
@@ -954,8 +1057,8 @@
                             <h3>Mixtape NFC + Base</h3>
                             <span class="product-price">$299 MXN</span>
                         </div>
-                        <p class="product-desc">Un cassette físico personalizado con su base minimalista. Al acercar el celular reproduce tu nota de voz y despliega 6 canciones dedicadas.</p>
-                        <div class="product-meta-line">Incluye cassette físico + base + experiencia web privada</div>
+                        <p class="product-desc">Cassette físico personalizado con base minimalista. Al acercar el celular reproduce tu nota de voz antes de 6 canciones dedicadas.</p>
+                        <div class="product-meta-line">Incluye cassette + base + reproductor web privado</div>
                         <div class="product-actions">
                             <a class="btn-main mixtape-whatsapp" data-product-key="Mixtape" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20crear%20una%20Mixtape%20NFC%20(%24299%20MXN).%0A%E2%80%A2%20Para%20qui%C3%A9n%20es%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Crear mi Mixtape</a>
                             <a class="btn-ghost mixtape-link" data-product-key="Mixtape" href="https://mixtape.etereomx.com" target="_blank" rel="noopener noreferrer">Ver demo ↗</a>
@@ -964,27 +1067,7 @@
                     </div>
                 </article>
 
-                <!-- 2. LLAVEROS NFC -->
-                <article class="product-card" id="complementos">
-                    <div class="product-media">
-                        <img src="./llavero-cassette.png" alt="Llavero cassette NFC de Etéreo" loading="lazy">
-                        <span class="product-tag">Stock inmediato</span>
-                    </div>
-                    <div class="product-body">
-                        <div class="product-top">
-                            <h3>Llaveros NFC</h3>
-                            <span class="product-price">Dúo 2×$149</span>
-                        </div>
-                        <p class="product-desc">Cassette Cara B, vinilo Surco o Corazón a Dos. Acerca el celular para abrir su canción en Spotify, YouTube o Apple Music sin apps.</p>
-                        <div class="product-meta-line">Sueltos desde $59 · Complemento desde +$45 · Dúo NFC 2×$149</div>
-                        <div class="product-actions">
-                            <a class="btn-main" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20el%20D%C3%BAo%20de%20Llaveros%20NFC%20(2x%24149%20MXN).%0A%E2%80%A2%20Estilos%20(Cassette%20%2F%20Vinilo)%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Dúo 2×$149</a>
-                            <a class="btn-ghost" href="#san-valentin">Ver sueltos</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 3. COLECCIÓN SONORA -->
+                <!-- 2. COLECCIÓN SONORA -->
                 <article class="product-card">
                     <div class="product-media">
                         <img src="./onda-sonora.png" alt="Cuadro de Onda Sonora NFC de Etéreo" loading="lazy">
@@ -995,32 +1078,37 @@
                             <h3>Cuadro Soundwave</h3>
                             <span class="product-price">Desde $179</span>
                         </div>
-                        <p class="product-desc">La onda visual real de tu nota de voz o canción favorita, enmarcada y conectada con microchip NFC y QR a nuestro reproductor Play Etéreo.</p>
-                        <div class="product-meta-line">Enmarcados: $179 (10×15) · $199 (13×18) · $299 (20×25) · Digital $49</div>
+                        <p class="product-desc">La onda visual real de tu voz o canción favorita, enmarcada y conectada con chip NFC y QR a nuestro reproductor Play Etéreo.</p>
+                        <div class="product-meta-line">10×15 $179 · 13×18 $199 · 20×25 $299 · Digital $49</div>
                         <div class="product-actions">
                             <button type="button" class="btn-main whatsapp-trigger" data-product="Colección Sonora" data-product-key="Coleccion_Sonora">Personalizar cuadro</button>
-                            <a class="btn-ghost" href="https://app.etereomx.com/ordenar?producto=Coleccion_Sonora&variante=Digital">Solo Digital ($49)</a>
+                            <a class="btn-ghost" href="https://app.etereomx.com/ordenar?producto=Coleccion_Sonora&variante=Digital">Digital ($49)</a>
                         </div>
                         <span class="availability-note" data-availability-note="Coleccion_Sonora">Actualmente no disponible</span>
                     </div>
                 </article>
 
-                <!-- 4. COLECCIÓN ASTRONÓMICA -->
+                <!-- 3. COLECCIÓN ASTRONÓMICA (CON SELECTOR VISUAL DE LAS 3 VARIANTES) -->
                 <article class="product-card">
                     <div class="product-media">
-                        <img src="./mapa-clasico.png" alt="Mapa Estelar Personalizado de Etéreo" loading="lazy">
-                        <span class="product-tag">5,044 estrellas reales</span>
+                        <img src="./mapa-clasico.png" id="astro-card-img" alt="Mapa Estelar Personalizado de Etéreo" loading="lazy">
+                        <span class="product-tag" id="astro-card-tag">5,044 estrellas reales</span>
                     </div>
                     <div class="product-body">
                         <div class="product-top">
-                            <h3>Mapa Estelar &amp; Luna</h3>
+                            <h3>Colección Astronómica</h3>
                             <span class="product-price">Desde $179</span>
                         </div>
-                        <p class="product-desc">Calculamos astronómicamente el cielo, la fase lunar o la alineación planetaria de la fecha, hora y ciudad exacta de tu momento.</p>
-                        <div class="product-meta-line">Enmarcados: $179 (10×15) · $199 (13×18) · $299 (20×25) · Digital $49</div>
+                        <p class="product-desc">Calculamos con exactitud el cielo, la fase lunar o la alineación planetaria de tu fecha y ciudad exacta.</p>
+                        <div class="variant-tabs" aria-label="Ver variantes astronómicas">
+                            <button type="button" class="variant-tab active" data-img="./mapa-clasico.png" data-tag="5,044 estrellas reales" data-alt="Mapa Estelar Personalizado">Mapa Estelar</button>
+                            <button type="button" class="variant-tab" data-img="./fase-lunar.png" data-tag="Fase lunar exacta" data-alt="Cuadro de Fase Lunar Personalizado">Fase Lunar</button>
+                            <button type="button" class="variant-tab" data-img="./alineacion-planetaria.png" data-tag="Sistema solar exacto" data-alt="Cuadro de Alineación Planetaria">Alineación</button>
+                        </div>
+                        <div class="product-meta-line">10×15 $179 · 13×18 $199 · 20×25 $299 · Digital $49</div>
                         <div class="product-actions">
                             <button type="button" class="btn-main whatsapp-trigger" data-product="Colección Astronómica" data-product-key="Coleccion_Astronomica">Personalizar mapa</button>
-                            <a class="btn-ghost" href="https://app.etereomx.com/ordenar?producto=Coleccion_Astronomica&variante=Digital">Solo Digital ($49)</a>
+                            <a class="btn-ghost" href="https://app.etereomx.com/ordenar?producto=Coleccion_Astronomica&variante=Digital">Digital ($49)</a>
                         </div>
                         <span class="availability-note" data-availability-note="Coleccion_Astronomica">Actualmente no disponible</span>
                     </div>
@@ -1044,8 +1132,81 @@
         </div>
     </section>
 
-    <!-- 3. PRUÉBALO EN VIVO — EL GANCHO EMOCIONAL DE ETÉREO -->
-    <section class="band" id="experiencia">
+    <!-- 3. LLAVEROS NFC & COMPLEMENTOS — CON FOTOS REALES DE LOS 3 MODELOS + PROMO 14 FEB -->
+    <section class="band" id="complementos">
+        <div class="container" id="san-valentin">
+            <div class="band-head">
+                <span class="eyebrow">Llaveros y complementos · Stock inmediato en GDL</span>
+                <h2 class="section-h2">Lleva tu historia <em>contigo</em></h2>
+                <p class="section-sub">Pídelos sueltos (recoge en Ciberdragon desde 1 pieza), en Dúo de pareja o añádelos con precio especial a cualquier cuadro o Mixtape.</p>
+            </div>
+
+            <div class="promo-duo-strip">
+                <div>
+                    <span class="eyebrow">Especial 14 de Febrero · Ahorro en pareja</span>
+                    <h3>Dúo Llaveros NFC 2×$149 · Combo Cuadro 13×18 + Llavero $269</h3>
+                    <p>Combina Cara B (Cassette) o Surco (Vinilo) con chip NFC para ahorrar hasta $49 MXN, o suma un llavero a tu cuadro 13×18 cm.</p>
+                </div>
+                <div class="promo-duo-actions">
+                    <a class="btn-main" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20D%C3%BAo%20de%20Llaveros%20NFC%20(2x%24149%20MXN)%20para%20San%20Valent%C3%ADn.%0A%E2%80%A2%20Estilos%20(Cassette%20%2F%20Vinilo)%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Dúo 2×$149</a>
+                    <a class="btn-ghost" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20Combo%20Cuadro%2013x18%20%2B%20Llavero%20NFC%20(%24269%20MXN).%0A%E2%80%A2%20Cuadro%20(Sonoro%20%2F%20Mapa%20Estelar)%3A%20" target="_blank" rel="noopener noreferrer">Combo Cuadro ($269)</a>
+                </div>
+            </div>
+
+            <div class="keychain-grid">
+                <article class="keychain-card">
+                    <div class="keychain-media">
+                        <img src="./llavero-cassette.png" alt="Llavero Cara B Cassette NFC de Etéreo" loading="lazy">
+                        <span class="product-tag star">Entra en Dúo 2×$149</span>
+                    </div>
+                    <div class="keychain-body">
+                        <h3>Cara B NFC</h3>
+                        <p>Llavero tipo cassette con chip NFC integrado para abrir su canción o experiencia sonora con solo acercar tu celular.</p>
+                        <div class="keychain-prices">
+                            <span>Suelto <strong>$99 MXN</strong></span>
+                            <span>Complemento <strong>+$80 MXN</strong></span>
+                        </div>
+                        <a class="btn-ghost" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20el%20llavero%20Cara%20B%20NFC%20(%2499%20MXN)." target="_blank" rel="noopener noreferrer">Pedir Cara B NFC</a>
+                    </div>
+                </article>
+
+                <article class="keychain-card">
+                    <div class="keychain-media">
+                        <img src="./vinilo-nfc.png" alt="Llavero Surco Vinilo NFC de Etéreo" loading="lazy">
+                        <span class="product-tag">Entra en Dúo 2×$149</span>
+                    </div>
+                    <div class="keychain-body">
+                        <h3>Surco NFC</h3>
+                        <p>Llavero tipo disco de vinilo con chip NFC para llevar contigo tu canción favorita o dedicatoria digital a todos lados.</p>
+                        <div class="keychain-prices">
+                            <span>Suelto <strong>$89 MXN</strong></span>
+                            <span>Complemento <strong>+$70 MXN</strong></span>
+                        </div>
+                        <a class="btn-ghost" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20el%20llavero%20Surco%20NFC%20(%2489%20MXN)." target="_blank" rel="noopener noreferrer">Pedir Surco NFC</a>
+                    </div>
+                </article>
+
+                <article class="keychain-card">
+                    <div class="keychain-media">
+                        <img src="./llavero-corazon-etereo.png" alt="Llavero Corazón a Dos tipo LEGO de Etéreo" loading="lazy">
+                        <span class="product-tag">2 personas</span>
+                    </div>
+                    <div class="keychain-body">
+                        <h3>Corazón a Dos</h3>
+                        <p>Un corazón tipo LEGO formado por dos llaveros que se unen — uno para cada persona, pensado para compartir un mismo vínculo.</p>
+                        <div class="keychain-prices">
+                            <span>Suelto <strong>$59 MXN</strong></span>
+                            <span>Complemento <strong>+$45 MXN</strong></span>
+                        </div>
+                        <a class="btn-ghost" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20el%20llavero%20Coraz%C3%B3n%20a%20Dos%20(%2459%20MXN)." target="_blank" rel="noopener noreferrer">Pedir Corazón a Dos</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PRUÉBALO EN VIVO — EL GANCHO EMOCIONAL DE ETÉREO -->
+    <section class="band alt" id="experiencia">
         <div class="container">
             <div class="band-head">
                 <span class="eyebrow">Experiencias interactivas</span>
@@ -1100,52 +1261,6 @@
                         <a href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20crear%20una%20Mixtape%20NFC%20(%24299%20MXN)." target="_blank" rel="noopener noreferrer" class="btn-ghost">Pedir la mía ($299)</a>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. ESPECIAL 14 DE FEBRERO — PAQUETES Y LLAVEROS -->
-    <section class="band alt" id="san-valentin">
-        <div class="container">
-            <div class="band-head">
-                <span class="eyebrow">Especial 14 de Febrero</span>
-                <h2 class="section-h2">Paquetes listos para <em>regalar</em></h2>
-                <p class="section-sub">Opciones pensadas para pareja con ahorro directo y entrega en Guadalajara o envío a todo México.</p>
-            </div>
-
-            <div class="packs-grid">
-                <article class="pack-card">
-                    <span class="eyebrow">Stock inmediato · Pareja</span>
-                    <h3>Dúo Llaveros NFC</h3>
-                    <div class="pack-price">$149 <del>$198</del> <small>AHORRAS $49</small></div>
-                    <p>Dos llaveros Cara B (cassette) o Surco (vinilo) con chip NFC para llevar su canción favorita siempre en las llaves.</p>
-                    <a class="btn-ghost" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20D%C3%BAo%20de%20Llaveros%20NFC%20(2x%24149%20MXN)%20para%20San%20Valent%C3%ADn.%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Dúo 2×$149</a>
-                </article>
-
-                <article class="pack-card featured">
-                    <span class="eyebrow">★ Más elegido</span>
-                    <h3>Mixtape NFC + Base</h3>
-                    <div class="pack-price">$299 <small>EXPERIENCIA COMPLETA</small></div>
-                    <p>Cassette físico personalizado + base minimalista + página privada con tu nota de voz antes de 6 canciones dedicadas.</p>
-                    <a class="btn-main" data-product-key="Mixtape" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20crear%20una%20Mixtape%20NFC%20(%24299%20MXN)%20para%20San%20Valent%C3%ADn.%0A%E2%80%A2%20Para%20qui%C3%A9n%20es%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Crear mi Mixtape ($299)</a>
-                </article>
-
-                <article class="pack-card">
-                    <span class="eyebrow">Combo · Ahorro</span>
-                    <h3>Cuadro 13×18 + Llavero NFC</h3>
-                    <div class="pack-price">$269 <del>$298</del> <small>AHORRAS $29</small></div>
-                    <p>Cuadro Galería 13×18 cm (Soundwave o Mapa Estelar exacto) acompañado de un llavero NFC a elegir.</p>
-                    <a class="btn-ghost" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20el%20Combo%20Cuadro%2013x18%20%2B%20Llavero%20NFC%20(%24269%20MXN).%0A%E2%80%A2%20Cuadro%20(Sonoro%20%2F%20Mapa%20Estelar)%3A%20%0A%E2%80%A2%20Entrega%20(Pick-up%20GDL%20%2F%20Env%C3%ADo)%3A%20" target="_blank" rel="noopener noreferrer">Pedir Combo ($269)</a>
-                </article>
-            </div>
-
-            <div class="keychains-mini">
-                <div class="keychains-mini-list">
-                    <div><strong>Corazón a Dos</strong><span>$59</span></div>
-                    <div><strong>Surco NFC (Vinilo)</strong><span>$89</span></div>
-                    <div><strong>Cara B NFC (Cassette)</strong><span>$99</span></div>
-                </div>
-                <a class="btn-ghost" style="padding: 9px 16px; font-size: 0.8rem;" href="https://wa.me/523332227033?text=Hola%20Et%C3%A9reo.%20Quiero%20pedir%20un%20llavero%20suelto." target="_blank" rel="noopener noreferrer">Pedir pieza suelta (pick-up GDL desde 1 pza) →</a>
             </div>
         </div>
     </section>
@@ -1270,6 +1385,21 @@
 
     <script>
         try { lucide.createIcons(); } catch (e) {}
+
+        // Selector visual de variantes astronómicas (Mapa Estelar / Fase Lunar / Alineación)
+        const astroImg = document.getElementById('astro-card-img');
+        const astroTag = document.getElementById('astro-card-tag');
+        document.querySelectorAll('.variant-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.variant-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                if (astroImg && tab.dataset.img) {
+                    astroImg.src = tab.dataset.img;
+                    if (tab.dataset.alt) astroImg.alt = tab.dataset.alt;
+                }
+                if (astroTag && tab.dataset.tag) astroTag.textContent = tab.dataset.tag;
+            });
+        });
 
         // FAQ Accordion
         document.querySelectorAll('.faq-question').forEach(btn => {
